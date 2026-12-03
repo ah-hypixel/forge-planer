@@ -169,10 +169,7 @@ body:not(.bar) #bar{opacity:0;pointer-events:none;transition:opacity .25s .25s}
 <label class="f" data-v="bcs">Budget<input id="bb" class="geld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50m"></label>
 <label class="f" data-v="bcs">Max. je Item %<input id="ba" class="kurz" type="number" min="1" max="100" value="25"></label>
 <label class="f" data-v="bcs">Stunden<input id="bh" class="kurz" type="number" min="0.5" step="0.5" value="2"></label>
-<label class="f" data-v="bcs">Marktanteil %<input id="bq" class="kurz" type="number" min="1" max="100" value="20"></label>
 <label class="f" data-v="bcs">Gehandelt/Std ab<input id="bu" type="number" min="0" step="10" value="50"></label>
-<label class="f" data-v="bcs">Marge % ab<input id="b1m" class="kurz" type="number" step="1" value="3"></label>
-<label class="f" data-v="bcs">Marge % bis<input id="b2m" class="kurz" type="number" step="5" value="25"></label>
 <label class="f" data-v="bcs">Sortieren<select id="bo"><option value="gr">Gewinn</option><option value="ph">Gewinn je Std</option><option value="m">Marge</option><option value="g">Gewinn je Stück</option><option value="u">Gehandelt/Std</option></select></label>
 <label class="f" data-v="c">Verkaufen in<select id="cw"><option value="x">Bazaar und AH</option><option value="b">Bazaar</option><option value="a">Auktionshaus</option></select></label>
 <label class="f" data-v="c">Rezepte<select id="cr"><option value="x">Alle</option><option value="j">Freigeschaltet</option></select></label>
@@ -579,12 +576,12 @@ const NAME={"AGATHA_COUPON":"Agatha's Coupon","ALL_IN_ALOE":"All-in Aloe","AMALG
 const bname=id=>{if(NAME[id])return NAME[id];let m;if(m=id.match(/^ENCHANTMENT_(?:ULTIMATE_(?!WISE|JERRY))?(.+)_(\d+)$/))return gross(m[1])+' '+(ROEM[+m[2]]||m[2])+' (Buch)';
  if(m=id.match(/^(SHARD|ESSENCE)_(.+)$/))return gross(m[2])+' '+gross(m[1]);return gross(id)};
 let bsel=null,bzahl=25;
-const BE=['bs','bb','bh','bq','bu','b1m','b2m','bo','cw','cm','cs'],bset=get('fp3bz',{});BE.forEach(i=>{if(i!=='bs'&&bset[i]!=null)$(i).value=bset[i]});
+const BE=['bs','bb','bh','bu','bo','cw','cm','cs'],bset=get('fp3bz',{});BE.forEach(i=>{if(i!=='bs'&&bset[i]!=null)$(i).value=bset[i]});
 const bbKurz=()=>{const v=kmb($('bb').value);if(v>=0)$('bb').value=kurzG(v)};bbKurz();$('bb').addEventListener('change',bbKurz);
 const pf=n=>n<1e4?n.toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1}):nf(n);
 function flips(){
  const T=$('bf');if(!BF){T.innerHTML='<tr><th>Item</th></tr><tr><td>Bazaar noch nicht geladen</td></tr>';$('bn').textContent='Flip-Rechner';$('bc').innerHTML='';$('bmehr').hidden=true;return}
- const such=$('bs').value.trim().toLowerCase(),geld=num('bb',0,1e13)*num('ba',1,100)/100,st=num('bh',.1,168),ant=num('bq',1,100)/100,tx=num('tx',0,100)/100,mu=num('bu',0,1e9),ab=num('b1m',-100,1e6),bis=num('b2m',-100,1e6);
+ const such=$('bs').value.trim().toLowerCase(),geld=num('bb',0,1e13)*num('ba',1,100)/100,st=num('bh',.1,168),ant=.2,tx=num('tx',0,100)/100,mu=num('bu',0,1e9),ab=3,bis=25;
  const l=[];BF.forEach(x=>{const ek=x.k+.1,vk=x.v-.1,s=vk*tx,g=vk-s-ek,m=g/ek*100,u=Math.min(x.a,x.b);
   if(such){if(!bname(x.id).toLowerCase().includes(such))return}else if(g<=0||m<ab||m>bis||u<mu)return;
   const a=x.a*ant,b=x.b*ant,r=a&&b?1/(1/a+1/b):0,n=Math.max(0,Math.min(71680,Math.floor(geld/ek),Math.floor(r*st)));
@@ -3107,7 +3104,7 @@ function male(kopf,l,zl,leer,det,klick=true){
  T.innerHTML='<tr>'+kopf.map(x=>'<th>'+x+'</th>').join('')+(klick?'':'<th></th>')+'</tr>'+(l.slice(0,bzahl).map(x=>klick?'<tr class="klick'+(x===w?' an':'')+'" data-b="'+x.id+'" tabindex="0">'+zl(x).map(z).join('')+'</tr>':'<tr class="'+(x===w?'an':'')+'">'+zl(x).map(z).join('')+'<td><button data-b="'+x.id+'">wählen</button></td></tr>').join('')||'<tr><td>'+leer+'</td></tr>');
  beschrifte('cf');T.querySelectorAll('[data-b]').forEach(b=>{b.onclick=()=>{sel[modus]=b.dataset.b;liste();const c=$('c1');if(!c.hidden)c.scrollIntoView({behavior:dauer?'smooth':'auto',block:'nearest'})};if(klick)b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.onclick()}}});
  $('cmehr').hidden=l.length<=bzahl;$('cmehr').textContent='Mehr anzeigen ('+nf(l.length-bzahl)+')'}
-const opt=()=>({such:$('bs').value.trim().toLowerCase(),geld:num('bb',0,1e13)*num('ba',1,100)/100,ganz:num('bb',0,1e13),st:num('bh',.1,168),ant:num('bq',1,100)/100,tx:num('tx',0,100)/100,mu:num('bu',0,1e9),ab:num('b1m',-100,1e6),bis:num('b2m',-100,1e6),ka:$('cm').value==='o',va:$('cs').value==='o',vt:num('vt',0,1e6)});
+const opt=()=>({such:$('bs').value.trim().toLowerCase(),geld:num('bb',0,1e13)*num('ba',1,100)/100,ganz:num('bb',0,1e13),st:num('bh',.1,168),ant:.2,tx:num('tx',0,100)/100,mu:num('bu',0,1e9),ab:3,bis:25,ka:$('cm').value==='o',va:$('cs').value==='o',vt:num('vt',0,1e6)});
 // Ein Handel: c = {p Kosten je Stück, l Einkaufsliste [ID, Menge, b Bazaar | n NPC | a Auktionshaus, Preis]}, c.s Stück je Vorgang. Null, wenn er durch die Filter fällt
 function handel(id,c,f){
  const o=BM.get(id),a=CO.c[id],vk=o?(f.va?o.v-.1:o.k):a[0],s=o?vk*f.tx:ahTax(vk),ek=c.p,g=vk-s-ek,m=g/ek*100,u=o?(f.va?o.b:o.a):null,v=o?null:a[1];
@@ -3370,7 +3367,7 @@ const MU=[
  [/^([\d.,]+) am Tag$/,'$1 per day'],
  [/^([\d.,]+) % über (\d)-Tage-Ø$/,'$1% above $2-day avg'],[/^([\d.,]+) % unter (\d)-Tage-Ø$/,'$1% below $2-day avg'],[/^im (\d)-Tage-Ø$/,'at $1-day avg'],
  [/^sammelt \((\d+) Std\)$/,'collecting ($1 h)'],[/^1 Tag Daten$/,'1 day of data'],[/^(\d) Tage Daten$/,'$1 days of data'],
- [/^(\d+) von (\d+)$/,'$1 of $2'],
+ [/^(\d+) von (\d+)$/,'$1 of $2'],[/^(.+) \(Buch\)$/,'$1 (Book)'],
  [/^Mehr anzeigen \((.+)\)$/,'Show more ($1)'],
  [/^vor (\d+) Min$/,'$1 min ago'],[/^vor (\d+) Std$/,'$1 h ago'],
  [/^Stand (.+)$/,'As of $1'],
