@@ -95,6 +95,7 @@ body.bar .str::before{transform:translateY(6.75px) rotate(45deg)}body.bar .str b
 .kt{margin:0;padding:15px 18px 12px;font:600 22px/1.25 var(--zahl);letter-spacing:-.02em}
 #bmehr,#cmehr{margin-top:14px}body[data-m=f] [data-v]:not([data-v*=f]),body[data-m=b] [data-v]:not([data-v*=b]),body[data-m=c] [data-v]:not([data-v*=c]),body[data-m=p] [data-v]:not([data-v*=p]),body[data-m=k] [data-v]:not([data-v*=k]),body[data-m=s] [data-v]:not([data-v*=s]),body[data-m=y] [data-v]:not([data-v*=y]){display:none!important}
 #cf small,.kt small{display:block;color:var(--mut);font:400 12px/1.4 var(--zahl);letter-spacing:0;white-space:normal}small.zu{color:#ffa24a!important}#c1 .w{padding:6px 18px 12px;margin:0}#c1 .w:has(table:empty){display:none}#cf td:first-child{white-space:normal;min-width:120px}
+#cf tr.klick{cursor:pointer;transition:background-color .18s ease}#cf tr.klick td{transition:transform .2s cubic-bezier(.2,.8,.2,1),color .18s ease}#cf tr.klick:hover{background:rgba(255,255,255,.07)}#cf tr.klick:hover td:first-child{transform:translateX(5px)}#cf tr.klick:active{background:rgba(255,255,255,.12)}#cf tr.klick.an{background:rgba(255,255,255,.045)}#cf tr.klick:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}@media (prefers-reduced-motion:reduce){#cf tr.klick td{transition:none}#cf tr.klick:hover td:first-child{transform:none}}
 #cf .gr{color:var(--ok)}#cf .ze{color:var(--zeit)}#cf .ro{color:#ffa24a}#ps a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
 #bwahl input[type=search]{width:100%;min-width:0}#bwahl .wide{flex:1 1 140px;min-width:140px}#bb{width:150px!important}#bwahl .kurz{width:84px}
 :is(#bf,#cf) th{white-space:normal;vertical-align:bottom}:is(#bf,#cf) tr.an td:first-child{font-weight:600}#bf td:nth-child(8){color:var(--ok)}#bf td:nth-child(9){color:var(--zeit)}
@@ -156,7 +157,7 @@ body:not(.bar) #bar{opacity:0;pointer-events:none;transition:opacity .25s .25s}
 
 <div class="panel row" id="bwahl" hidden>
 <label class="f wide">Suche<input id="bs" type="search" autocomplete="off"></label>
-<label class="f" data-v="bcks">Budget<input id="bb" class="geld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50m"></label>
+<label class="f" data-v="bcs">Budget<input id="bb" class="geld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50m"></label>
 <label class="f" data-v="bcs">Max. je Item %<input id="ba" class="kurz" type="number" min="1" max="100" value="25"></label>
 <label class="f" data-v="bcs">Stunden<input id="bh" class="kurz" type="number" min="0.5" step="0.5" value="2"></label>
 <label class="f" data-v="bcs">Marktanteil %<input id="bq" class="kurz" type="number" min="1" max="100" value="20"></label>
@@ -171,7 +172,7 @@ body:not(.bar) #bar{opacity:0;pointer-events:none;transition:opacity .25s .25s}
 <label class="f" data-v="p">Skill<select id="pk"><option value="">Alle</option><option value="ALCHEMY">Alchemy</option><option value="ALL">All</option><option value="COMBAT">Combat</option><option value="ENCHANTING">Enchanting</option><option value="FARMING">Farming</option><option value="FISHING">Fishing</option><option value="FORAGING">Foraging</option><option value="MINING">Mining</option><option value="TAMING">Taming</option></select></label>
 <label class="f" data-v="p">Pet-XP je Std<input id="px" type="number" min="1" step="100000" value="1000000"></label>
 <label class="f" data-v="k">Kat-Besuche am Tag<input id="kb" type="number" min="0.1" step="1" value="2"></label>
-<label class="f" data-v="ck">AH-Verkäufe/Tag ab<input id="vt" type="number" min="0" step="1" value="2"></label>
+<label class="f" data-v="c">AH-Verkäufe/Tag ab<input id="vt" type="number" min="0" step="1" value="2"></label>
 <label class="f" data-v="p">Sortieren<select id="po"><option value="cx">Coins je XP</option><option value="g">Gewinn</option><option value="v">Verkäufe</option></select></label><label class="f" data-v="k">Sortieren<select id="ko"><option value="gt">Gewinn/Tag</option><option value="g">Gewinn</option><option value="m">Marge</option><option value="v">Verkäufe</option></select></label>
 <label class="f" data-v="y">Mayor<select id="ym"></select></label>
 <label class="f" data-v="y">Kaufen<select id="ys"><option value="v">vor Amtsantritt</option><option value="i">im Amt</option></select></label>
@@ -541,7 +542,9 @@ function baueTabs(){
     tabs.offsetHeight;z.forEach(x=>x.style.transition='')},dauer?230:0)};
   l.addEventListener('pointermove',zug);l.addEventListener('pointerup',ende);l.addEventListener('pointercancel',ende)}})}
 const rein=()=>{if(dauer)zeilen().forEach((l,i)=>l.animate([{opacity:0,transform:'translateY(-22px)'},{opacity:1,transform:'none'}],{duration:360,delay:40+i*38,easing:EASE,fill:'backwards'}))};
+const SUCHE={};
 function wechsle(m,still){
+ if(modus!==m){SUCHE[modus]=$('bs').value;$('bs').value=SUCHE[m]||''}
  modus=m;document.body.dataset.m=m;ALLE.forEach(i=>{const x=$(i);[x.falt,x.gleit].forEach(a=>a&&a.cancel());x.hidden=!drin(i,m)||aus.has(i)});
  $('wahl').hidden=m!=='f';$('bwahl').hidden=m==='f';$('titel').textContent=TITEL[m];$('modus').style.setProperty('--i',MODI.indexOf(m));bzahl=25;
  MODI.forEach(x=>$('m'+x).setAttribute('aria-selected',x===m));ordne(ordn[m],true);baueTabs();render();frisch();if(still)return;
@@ -3070,14 +3073,14 @@ async function loadCo(){
 const STUFE={COMMON:'Common',UNCOMMON:'Uncommon',RARE:'Rare',EPIC:'Epic',LEGENDARY:'Legendary',MYTHIC:'Mythic'},pname=t=>t==='TYRANNOSAURUS'?'T-Rex':gross(t);
 const sel={},vh=n=>n.toLocaleString('de-DE',{maximumFractionDigits:n<10?1:0}),pz=n=>(n>0&&modus==='y'?'+':'')+n.toLocaleString('de-DE',{maximumFractionDigits:1})+' %',auf=(x,s)=>l=>l.sort((a,b)=>(b[s]??-1e99)-(a[s]??-1e99));
 // Liste und Rechner zeichnen: kopf Spalten, l Einträge mit id, zl Zellen je Eintrag (Text oder [Text, Klasse]), det Rechner für den gewählten Eintrag
-function male(kopf,l,zl,leer,det){
+function male(kopf,l,zl,leer,det,klick){
  const w=l.find(x=>x.id===sel[modus])||l[0],d=w?det(w):{n:leer,k:[]};
  $('cn').innerHTML=d.n+(d.s?'<small>'+d.s+'</small>':'');
  $('cc').innerHTML=d.k.map(x=>'<div class="card '+(x[2]||'')+'">'+x[0]+'<b>'+x[1]+'</b></div>').join('');
  $('cz').innerHTML=d.m&&d.m.length?'<tr>'+d.mk.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+d.m.map(z=>'<tr>'+z.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join(''):'';
  const z=x=>Array.isArray(x)?'<td class="'+x[1]+'">'+x[0]+'</td>':'<td>'+x+'</td>',T=$('cf');
- T.innerHTML='<tr>'+kopf.map(x=>'<th>'+x+'</th>').join('')+'<th></th></tr>'+(l.slice(0,bzahl).map(x=>'<tr class="'+(x===w?'an':'')+'">'+zl(x).map(z).join('')+'<td><button data-b="'+x.id+'">wählen</button></td></tr>').join('')||'<tr><td>'+leer+'</td></tr>');
- beschrifte('cf');T.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{sel[modus]=b.dataset.b;liste();const c=$('c1');if(!c.hidden)c.scrollIntoView({behavior:dauer?'smooth':'auto',block:'nearest'})});
+ T.innerHTML='<tr>'+kopf.map(x=>'<th>'+x+'</th>').join('')+(klick?'':'<th></th>')+'</tr>'+(l.slice(0,bzahl).map(x=>klick?'<tr class="klick'+(x===w?' an':'')+'" data-b="'+x.id+'" tabindex="0">'+zl(x).map(z).join('')+'</tr>':'<tr class="'+(x===w?'an':'')+'">'+zl(x).map(z).join('')+'<td><button data-b="'+x.id+'">wählen</button></td></tr>').join('')||'<tr><td>'+leer+'</td></tr>');
+ beschrifte('cf');T.querySelectorAll('[data-b]').forEach(b=>{b.onclick=()=>{sel[modus]=b.dataset.b;liste();const c=$('c1');if(!c.hidden)c.scrollIntoView({behavior:dauer?'smooth':'auto',block:'nearest'})};if(klick)b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.onclick()}}});
  $('cmehr').hidden=l.length<=bzahl;$('cmehr').textContent='Mehr anzeigen ('+nf(l.length-bzahl)+')'}
 const opt=()=>({such:$('bs').value.trim().toLowerCase(),geld:num('bb',0,1e13)*num('ba',1,100)/100,ganz:num('bb',0,1e13),st:num('bh',.1,168),ant:num('bq',1,100)/100,tx:num('tx',0,100)/100,mu:num('bu',0,1e9),ab:num('b1m',-100,1e6),bis:num('b2m',-100,1e6),ka:$('cm').value==='o',va:$('cs').value==='o',vt:num('vt',0,1e6)});
 // Ein Handel: c = {p Kosten je Stück, l Einkaufsliste [ID, Menge, b Bazaar | n NPC | a Auktionshaus, Preis]}, c.s Stück je Vorgang. Null, wenn er durch die Filter fällt
@@ -3142,7 +3145,7 @@ function pets(){
 // Kat: ein Platz, darum zählt der Gewinn je Tag
 function kat(){
  const f=opt(),be=24/num('kb',.1,48),l=[];
- CO.k.forEach(([t,n,a,z,h,ek,kc,mc,vk,v,ma,or])=>{if(f.such&&!n.toLowerCase().includes(f.such))return;mc=0;for(const i in ma){const b=BM.get(i),p=b?b.v:CO.a[i];if(!(p>0))return;mc+=p*ma[i]}const s=ahTax(vk),ko=ek+kc+mc,g=vk-s-ko,d=Math.max(h,be);if(!h&&!f.such)return;if(!f.such&&(g<=0||v<f.vt||ko>f.ganz))return;const x={id:t+'|'+z,t,n,a,z,h,ek,kc,mc,vk,v,ma,or,s,ko,g,m:g/ko*100,gt:g/d*24},e=l.findIndex(y=>y.id===x.id);if(e<0)l.push(x);else if(x.g>l[e].g)l[e]=x});
+ CO.k.forEach(([t,n,a,z,h,ek,kc,mc,vk,v,ma,or])=>{if(f.such&&!n.toLowerCase().includes(f.such))return;mc=0;for(const i in ma){const b=BM.get(i),p=b?b.v:CO.a[i];if(!(p>0))return;mc+=p*ma[i]}const s=ahTax(vk),ko=ek+kc+mc,g=vk-s-ko,d=Math.max(h,be);const x={id:t+'|'+z,t,n,a,z,h,ek,kc,mc,vk,v,ma,or,s,ko,g,m:g/ko*100,gt:g/d*24},e=l.findIndex(y=>y.id===x.id);if(e<0)l.push(x);else if(x.g>l[e].g)l[e]=x});
  const nm=x=>x.n+': '+STUFE[x.a]+' → '+STUFE[x.z];
  male(['Pet','Kauf','Kat und Material','Verkauf','Marge','Gewinn','Dauer','Gewinn/<wbr>Tag','Verkäufe/<wbr>Tag'],auf(0,$('ko').value)(l),x=>[nm(x)+eigen(x.t,x.a),nf(x.ek),nf(x.kc+x.mc),nf(x.vk),pz(x.m),nf(x.g),[fmt(x.h),'ze'],[nf(x.gt),'gr'],vh(x.v)],CO.t?'Kein Kat-Flip gefunden':'Noch nicht geladen',
   w=>({n:nm(w),k:[['Gewinn nach Steuern',nf(w.g),w.g>=0?'pos':'neg'],['Einsatz',nf(w.ko)],['Verkauf',nf(w.vk)],['Gewinn je Tag',nf(w.gt)],['Steuern',nf(w.s)],['Verkäufe je Tag',vh(w.v)],['Dauer',fmt(w.h)]],mk:MK,
@@ -3163,7 +3166,7 @@ function mayor(){
  const now=Date.now(),nx=MT+Math.ceil((now-MT)/MJ)*MJ,bis=fmt((nx-now)/36e5),pk=EL&&(EL.m.name===M?EL.m:EL.c.find(x=>x.name===M)),per=pk?pk.perks.map(x=>x.name).join(', '):'',ort=x=>bname(x.id)+(x.o?'':' (AH)');
  male(['Item','Preis jetzt','Änderung früher','Treffer','Erwarteter Preis','Gewinn je Stück','Rendite'],l,x=>[ort(x),pf(x.p),[pz(x.c),x.c>=0?'gr':'ro'],x.t+' von '+x.n,pf(x.vk),pf(x.g),[pz(x.m),x.m>=0?'gr':'ro']],'Nichts gefunden',
   w=>({n:ort(w)+' bei '+M,s:per,k:[['Änderung früher',pz(w.c),w.c>=0?'pos':'neg'],['Preis jetzt',pf(w.p)],['Erwarteter Preis',pf(w.vk)],['Treffer',w.t+' von '+w.n],['Gewinn je Stück',pf(w.g)],['Rendite nach Steuern',pz(w.m)],['Nächster Mayor in',bis]],mk:['Amtsantritt','Davor','Im Amt','Danach'],
-   m:w.z.slice().reverse().map(x=>[new Date(MT-(528-x[0])*MJ).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'}),...[1,2,3].map(i=>x[i]?pf(x[i]):'–')])}))}
+   m:w.z.slice().reverse().map(x=>[new Date(MT-(528-x[0])*MJ).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'}),...[1,2,3].map(i=>x[i]?pf(x[i]):'–')])}),true)}
 $('lp').onclick=loadPets;$('ym').onchange=()=>{ywahl=$('ym').value;if(EL)$('ys').value=EL.m.name===ywahl?'i':'v';bzahl=25;liste()};['ys','yr'].forEach(i=>$(i).onchange=()=>{bzahl=25;liste()});
 ['pk','po','px','kb','ko','vt','cr','ba'].forEach(i=>{if(bset[i]!=null)$(i).value=bset[i];$(i).oninput=()=>{bzahl=25;bset[i]=$(i).value;put('fp3bz',bset);liste()}});
 const frisch=()=>{if('ckp'.includes(modus)&&Date.now()-(CO.z||0)>3e5)loadCo();if(modus==='y'&&(!EL||Date.now()-EL.t>6e5))loadEl()};
