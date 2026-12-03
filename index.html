@@ -3062,16 +3062,16 @@ const COL={"Cocoa Beans":"INK_SACK:3","Moonflower":"MOONFLOWER","Carrot":"CARROT
 let CO=get('fp3co',null)||{t:0,c:{},a:{},k:[]},cobusy=false;
 async function loadCo(){
  if(cobusy)return;cobusy=true;busy='Daten laden';status();if(!BF)loadBz();
- try{const j=await holDaten(true),n={t:j.t,z:Date.now(),c:{},a:{},k:[]};
+ try{const j=await holDaten(true),n={t:j.t,h:j.h,z:Date.now(),c:{},a:{},k:[]};
   for(const id in j.p){n.c[id]=[j.p[id],j.v[id]||0,j.p[id]];n.a[id]=j.p[id]}
   // Kat: kaufen Level 1-10 in der Ausgangsseltenheit, verkaufen Level 1-10 in der nächsten; Material rechnet kat() mit aktuellen Preisen
   KAT.forEach(([t,nm,a,z,h,kc,ma])=>{const x=j.pt[t+'|'+a],y=j.pt[t+'|'+z];if(x&&y&&x[0]>0&&y[0]>0)n.k.push([t,nm,a,z,h,x[0],kc,0,y[0],y[2]||0,ma,nm+' '+STUFE[a]])});
   CO=n;put('fp3co',CO);
-  PP={t:j.t,p:{}};for(const k in j.pt){const v=j.pt[k];if(v[0]>0&&v[1]>0&&PSK[k.split('|')[0]])PP.p[k]=v}put('fp3pp',PP);err=''
+  PP={t:j.t,h:j.h,p:{}};for(const k in j.pt){const v=j.pt[k];if(v[0]>0&&v[1]>0&&PSK[k.split('|')[0]])PP.p[k]=v}put('fp3pp',PP);err=''
  }catch(e){err='Daten nicht geladen: '+e.message}
  cobusy=false;busy='';render()}
 const STUFE={COMMON:'Common',UNCOMMON:'Uncommon',RARE:'Rare',EPIC:'Epic',LEGENDARY:'Legendary',MYTHIC:'Mythic'},pname=t=>t==='TYRANNOSAURUS'?'T-Rex':gross(t);
-const sel={},vh=n=>n.toLocaleString('de-DE',{maximumFractionDigits:n<10?1:0}),pz=n=>(n>0&&modus==='y'?'+':'')+n.toLocaleString('de-DE',{maximumFractionDigits:1})+' %',auf=(x,s)=>l=>l.sort((a,b)=>(b[s]??-1e99)-(a[s]??-1e99));
+const sel={},vh=n=>n.toLocaleString('de-DE',{maximumFractionDigits:n<10?1:0}),vd=(n,h)=>h>=1?vh(n):'–',pz=n=>(n>0&&modus==='y'?'+':'')+n.toLocaleString('de-DE',{maximumFractionDigits:1})+' %',auf=(x,s)=>l=>l.sort((a,b)=>(b[s]??-1e99)-(a[s]??-1e99));
 // Liste und Rechner zeichnen: kopf Spalten, l Einträge mit id, zl Zellen je Eintrag (Text oder [Text, Klasse]), det Rechner für den gewählten Eintrag
 function male(kopf,l,zl,leer,det,klick){
  const w=l.find(x=>x.id===sel[modus])||l[0],d=w?det(w):{n:leer,k:[]};
@@ -3093,7 +3093,7 @@ function handel(id,c,f){
  if(!o&&n<c.s&&ek*c.s<=f.ganz&&max>=c.s-1e-9&&t*c.s<=f.st)n=c.s; // im Auktionshaus wenigstens ein Vorgang
  n=Math.max(0,n);if(!f.such&&!n)return null;const d=n*(t+ts);
  return{id,o,v,c,ek,vk,s,g,m,u,n,gr:g*n,d,ph:g*n/(d||f.st)}}
-const HK=['Item','Material','Verkauf','Marge','Gewinn je Stück','Gehandelt/<wbr>Std','Menge','Gewinn','Dauer'],dau=x=>!x.n?'–':x.d?fmt(x.d):'sofort',mz=x=>[pf(x.ek),pf(x.vk),pz(x.m),pf(x.g),x.o?vh(x.u):vh(x.v)+' am Tag',nf(x.n),[nf(x.gr),'gr'],[dau(x),'ze']];
+const HK=['Item','Material','Verkauf','Marge','Gewinn je Stück','Gehandelt/<wbr>Std','Menge','Gewinn','Dauer'],dau=x=>!x.n?'–':x.d?fmt(x.d):'sofort',mz=x=>[pf(x.ek),pf(x.vk),pz(x.m),pf(x.g),x.o?vh(x.u):CO.h>=1?vh(x.v)+' am Tag':'–',nf(x.n),[nf(x.gr),'gr'],[dau(x),'ze']];
 const hkarten=w=>[['Gewinn nach Steuern',nf(w.gr),w.gr>=0?'pos':'neg'],['Material je Stück',pf(w.ek)],['Verkauf je Stück',pf(w.vk)],['Menge',nf(w.n)],['Einsatz',nf(w.ek*w.n)],['Steuern',nf(w.s*w.n)],['Dauer',dau(w)]];
 const hmat=w=>w.c.l.slice().sort((x,y)=>y[1]*y[3]-x[1]*x[3]).map(x=>{const q=x[1]*(w.n||w.c.s);return[bname(x[0])+(x[2]==='n'?' (NPC)':x[2]==='a'?' (AH)':''),nf(q),pf(x[3]),nf(q*x[3])]}),MK=['Material','Menge','Preis','Kosten'];
 
@@ -3139,7 +3139,7 @@ function pets(){
  for(const k in PP.p){const[t,r]=k.split('|'),[lo,hi,vl,v]=PP.p[k],n=pname(t);if(r!=='LEGENDARY'&&r!=='MYTHIC'||!(lo>0&&hi>0)||sk&&PSK[t][0]!==sk||f.such&&!n.toLowerCase().includes(f.such))continue;
   const s=ahTax(hi),g=hi-s-lo,xp=pxp(t,r);/* alle Pets mit beiden Preisen zeigen, auch ohne Gewinn (Karl 03.12.2026) */l.push({id:k,t,r,n,lo,hi,s,g,xp,v,vl,cx:g/xp,d:xp/xs})}
  const nm=x=>x.n+' '+STUFE[x.r];
- male(['Pet','Skill','Kauf Lvl 1–10','Verkauf Lvl max','Gewinn','XP','Coins je XP','Dauer','Verkäufe/<wbr>Tag'],auf(0,$('po').value)(l),x=>[nm(x)+eigen(x.t,x.r),gross(PSK[x.t][0]),nf(x.lo),nf(x.hi),nf(x.g),nf(x.xp),[x.cx.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}),'gr'],[fmt(x.d),'ze'],vh(x.v)],'Kein Pet gefunden',
+ male(['Pet','Skill','Kauf Lvl 1–10','Verkauf Lvl max','Gewinn','XP','Coins je XP','Dauer','Verkäufe/<wbr>Tag'],auf(0,$('po').value)(l),x=>[nm(x)+eigen(x.t,x.r),gross(PSK[x.t][0]),nf(x.lo),nf(x.hi),nf(x.g),nf(x.xp),[x.cx.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}),'gr'],[fmt(x.d),'ze'],vd(x.v,PP.h)],'Kein Pet gefunden',
   w=>({n:nm(w),s:gross(PSK[w.t][0])+', Lvl '+pmax(w.t),k:[['Coins je XP',w.cx.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}),w.g>=0?'pos':'neg'],['Kauf Lvl 1–10',nf(w.lo)],['Verkauf Lvl '+pmax(w.t),nf(w.hi)],['Gewinn nach Steuern',nf(w.g)],['XP',nf(w.xp)],['Gewinn je Std',nf(w.g/w.d)],['Dauer',fmt(w.d)]]}))}
 
 // Kat: ein Platz, darum zählt der Gewinn je Tag
@@ -3147,8 +3147,8 @@ function kat(){
  const f=opt(),be=24/num('kb',.1,48),l=[];
  CO.k.forEach(([t,n,a,z,h,ek,kc,mc,vk,v,ma,or])=>{if(f.such&&!n.toLowerCase().includes(f.such))return;mc=0;for(const i in ma){const b=BM.get(i),p=b?b.v:CO.a[i];if(!(p>0))return;mc+=p*ma[i]}const s=ahTax(vk),ko=ek+kc+mc,g=vk-s-ko,d=Math.max(h,be);const x={id:t+'|'+z,t,n,a,z,h,ek,kc,mc,vk,v,ma,or,s,ko,g,m:g/ko*100,gt:g/d*24},e=l.findIndex(y=>y.id===x.id);if(e<0)l.push(x);else if(x.g>l[e].g)l[e]=x});
  const nm=x=>x.n+': '+STUFE[x.a]+' → '+STUFE[x.z];
- male(['Pet','Kauf','Kat und Material','Verkauf','Marge','Gewinn','Dauer','Gewinn/<wbr>Tag','Verkäufe/<wbr>Tag'],auf(0,$('ko').value)(l),x=>[nm(x)+eigen(x.t,x.a),nf(x.ek),nf(x.kc+x.mc),nf(x.vk),pz(x.m),nf(x.g),[fmt(x.h),'ze'],[nf(x.gt),'gr'],vh(x.v)],CO.t?'Kein Kat-Flip gefunden':'Noch nicht geladen',
-  w=>({n:nm(w),k:[['Gewinn nach Steuern',nf(w.g),w.g>=0?'pos':'neg'],['Einsatz',nf(w.ko)],['Verkauf',nf(w.vk)],['Gewinn je Tag',nf(w.gt)],['Steuern',nf(w.s)],['Verkäufe je Tag',vh(w.v)],['Dauer',fmt(w.h)]],mk:MK,
+ male(['Pet','Kauf','Kat und Material','Verkauf','Marge','Gewinn','Dauer','Gewinn/<wbr>Tag','Verkäufe/<wbr>Tag'],auf(0,$('ko').value)(l),x=>[nm(x)+eigen(x.t,x.a),nf(x.ek),nf(x.kc+x.mc),nf(x.vk),pz(x.m),nf(x.g),[fmt(x.h),'ze'],[nf(x.gt),'gr'],vd(x.v,CO.h)],CO.t?'Kein Kat-Flip gefunden':'Noch nicht geladen',
+  w=>({n:nm(w),k:[['Gewinn nach Steuern',nf(w.g),w.g>=0?'pos':'neg'],['Einsatz',nf(w.ko)],['Verkauf',nf(w.vk)],['Gewinn je Tag',nf(w.gt)],['Steuern',nf(w.s)],['Verkäufe je Tag',vd(w.v,CO.h)],['Dauer',fmt(w.h)]],mk:MK,
    m:[[w.or||w.n,'1',nf(w.ek),nf(w.ek)],['Kat','1',nf(w.kc),nf(w.kc)],...Object.entries(w.ma).map(([i,q])=>{const b=BM.get(i),p=b?b.v:CO.a[i]||(Object.keys(w.ma).length===1?w.mc/q:0);return[bname(i),nf(q),p?pf(p):'–',p?nf(p*q):'–']})]}))}
 
 // Mayor: Preis vor, während und nach jeder Amtszeit seit Januar 2025. [Item, Änderung vor Amtsantritt -> im Amt, Treffer, Änderung im Amt -> danach, Treffer, Amtszeiten]
