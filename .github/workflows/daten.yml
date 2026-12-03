@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.d.outputs.page_url }}
+      url: ${{ steps.d.outputs.page_url || steps.d2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -48,4 +48,11 @@ jobs:
         with:
           path: seite
       - id: d
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Kurz warten
+        if: steps.d.outcome == 'failure'
+        run: sleep 20
+      - id: d2
+        if: steps.d.outcome == 'failure'
         uses: actions/deploy-pages@v5
