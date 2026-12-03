@@ -25,7 +25,7 @@ h1{position:relative;margin:0;font:700 clamp(22px,3.4vw,30px)/1.1 "Bahnschrift S
 .chk{display:flex;align-items:center;gap:8px;min-height:40px}
 input,select,button{font:inherit;font-size:15px;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:40px}
 select{max-width:100%}option,optgroup{background:#1c1c1e;color:var(--fg)}
-input[type=number]{width:104px}input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--pink)}
+input[type=number],input.geld{width:104px}input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--pink)}
 td input[type=number]{min-height:32px;padding:3px 8px;text-align:right;border-radius:10px}
 :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 button{cursor:pointer;font-weight:600;border-radius:999px;padding:8px 16px}button:hover{background:rgba(255,255,255,.16)}button:disabled{opacity:.6;cursor:progress}
@@ -156,7 +156,7 @@ body:not(.bar) #bar{opacity:0;pointer-events:none;transition:opacity .25s .25s}
 
 <div class="panel row" id="bwahl" hidden>
 <label class="f wide">Suche<input id="bs" type="search" autocomplete="off"></label>
-<label class="f" data-v="bcpks">Budget<input id="bb" type="number" min="0" step="1000000" value="50000000"></label>
+<label class="f" data-v="bcks">Budget<input id="bb" class="geld" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50m"></label>
 <label class="f" data-v="bcs">Max. je Item %<input id="ba" class="kurz" type="number" min="1" max="100" value="25"></label>
 <label class="f" data-v="bcs">Stunden<input id="bh" class="kurz" type="number" min="0.5" step="0.5" value="2"></label>
 <label class="f" data-v="bcs">Marktanteil %<input id="bq" class="kurz" type="number" min="1" max="100" value="20"></label>
@@ -171,7 +171,7 @@ body:not(.bar) #bar{opacity:0;pointer-events:none;transition:opacity .25s .25s}
 <label class="f" data-v="p">Skill<select id="pk"><option value="">Alle</option><option value="ALCHEMY">Alchemy</option><option value="ALL">All</option><option value="COMBAT">Combat</option><option value="ENCHANTING">Enchanting</option><option value="FARMING">Farming</option><option value="FISHING">Fishing</option><option value="FORAGING">Foraging</option><option value="MINING">Mining</option><option value="TAMING">Taming</option></select></label>
 <label class="f" data-v="p">Pet-XP je Std<input id="px" type="number" min="1" step="100000" value="1000000"></label>
 <label class="f" data-v="k">Kat-Besuche am Tag<input id="kb" type="number" min="0.1" step="1" value="2"></label>
-<label class="f" data-v="cpk">AH-Verkäufe/Tag ab<input id="vt" type="number" min="0" step="1" value="2"></label>
+<label class="f" data-v="ck">AH-Verkäufe/Tag ab<input id="vt" type="number" min="0" step="1" value="2"></label>
 <label class="f" data-v="p">Sortieren<select id="po"><option value="cx">Coins je XP</option><option value="g">Gewinn</option><option value="v">Verkäufe</option></select></label><label class="f" data-v="k">Sortieren<select id="ko"><option value="gt">Gewinn/Tag</option><option value="g">Gewinn</option><option value="m">Marge</option><option value="v">Verkäufe</option></select></label>
 <label class="f" data-v="y">Mayor<select id="ym"></select></label>
 <label class="f" data-v="y">Kaufen<select id="ys"><option value="v">vor Amtsantritt</option><option value="i">im Amt</option></select></label>
@@ -195,8 +195,7 @@ body:not(.bar) #bar{opacity:0;pointer-events:none;transition:opacity .25s .25s}
 <details id="t3" data-m="f" data-tab="Besitz"><summary>Besitz</summary><div class="in w"><table id="ow"></table></div></details>
 <details open id="t4" data-m="f" data-tab="Forge-Schritte"><summary>Forge-Schritte</summary><div class="in w"><table id="fg"></table></div></details>
 <details open id="t5" data-m="f" data-tab="Wert und Profit"><summary>Wert und Profit je Item</summary><div class="in w"><table id="vl"></table></div></details>
-<details open id="t6" data-m="f" data-tab="Enchanted-Material"><summary>Kosten-Übersicht: Enchanted-Material</summary><div class="in w"><table id="en"></table></div></details>
-<details open id="t7" data-m="f" data-tab="Rohmaterial"><summary>Kosten-Übersicht: Rohmaterial</summary><div class="in"><div class="w"><table id="pr"></table></div><p id="np"></p></div></details>
+<details open id="t6" data-m="f" data-tab="Kosten-Übersicht"><summary>Kosten-Übersicht</summary><div class="in"><div class="w"><table id="en"></table></div><p id="np"></p></div></details>
 <section class="panel" id="b1" data-m="b" data-tab="Flip-Rechner" hidden><h2 class="kt" id="bn">Flip-Rechner</h2><div class="cards" id="bc"></div></section>
 <details open id="b2" data-m="b" data-tab="Beste Flips" hidden><summary>Beste Flips</summary><div class="in"><div class="w"><table id="bf"></table></div><button id="bmehr" hidden></button></div></details>
 <section class="panel" id="c1" data-m="cpksy" data-tab="Rechner" hidden><h2 class="kt" id="cn">Rechner</h2><div class="cards" id="cc"></div><div class="w"><table id="cz"></table></div></section>
@@ -351,7 +350,7 @@ ENCH.split(';').forEach(s=>{const[a,n,r,id]=s.split('|');const[k,u]=r.split(':')
 CRAFT.split(';').forEach(s=>{const[a,n,r]=s.split('|');I[a]={n,r:rec(r)}});
 FORGE.split('\n').forEach(s=>{const[a,n,h,r,id,g]=s.split('|');I[a]={n,h:h==='s'?1/120:+h,f:1,r:rec(r),id,g}});
 const ROH={};Object.keys(I).forEach(k=>{if(I[k].e)ROH[I[k].raw]=k});
-const $=i=>document.getElementById(i),nf=n=>Math.round(n).toLocaleString('de-DE'),num=(i,a,b)=>Math.min(b,Math.max(a,+$(i).value||0));
+const $=i=>document.getElementById(i),nf=n=>Math.round(n).toLocaleString('de-DE'),kmb=s=>{s=String(s).trim().toLowerCase().replace(/\s/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const m=s.replace(',','.').match(/^(\d+(?:\.\d+)?)([kmb]?)$/);return m?+m[1]*{'':1,k:1e3,m:1e6,b:1e9}[m[2]]:NaN},kurzG=n=>{for(const[w,z]of[[1e9,'b'],[1e6,'m'],[1e3,'k']])if(n>=w)return(n/w).toLocaleString('de-DE',{maximumFractionDigits:2})+z;return String(Math.round(n))},num=(i,a,b)=>Math.min(b,Math.max(a,(i==='bb'?kmb($(i).value):+$(i).value)||0));
 const fmt=h=>{if(h>0&&h<1)return h*60<1.5?Math.round(h*3600)+' Sek':Math.round(h*60)+' Min';if(h<24){const m=Math.round(h*60),r=m%60;return Math.floor(m/60)+' Std'+(r?' '+r+' Min':'')}const t=Math.round(h),d=Math.floor(t/24);return d+' T'+(t%24?' '+t%24+' Std':'')};
 const sg=n=>'<span class="'+(n>=0?'pos':'neg')+'">'+nf(n)+'</span>';
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -425,7 +424,7 @@ function ex(i,q,a,o){if(o[i]){const k=Math.min(q,o[i]);o[i]-=k;q-=k;a.used[i]=(a
 const fr=(i,m,o)=>{for(const k in I[i].r){const c=I[k],q=I[i].r[k]*m;if(!c.r)continue;if(c.f)o[k]=(o[k]||0)+q;else fr(k,q,o)}};
 let U={};
 // Kosten und reine Forge-Zeit je Stück, alle Vorstufen eingerechnet; Enchanted-Material zum eigenen Preis
-function unit(i){if(U[i])return U[i];const t=I[i];if(!t.r||t.e)return U[i]={c:P(i)||0,h:0};let c=0,h=t.f?hh(i):0;for(const k in t.r){const u=unit(k);c+=u.c*t.r[k];h+=u.h*t.r[k]}return U[i]={c,h}}
+function unit(i){if(U[i])return U[i];const t=I[i],e=!t.r&&ROH[i];if(e&&P(e)!=null)return U[i]={c:P(e)/I[e].u,h:0};if(!t.r||t.e)return U[i]={c:P(i)||0,h:0};let c=0,h=t.f?hh(i):0;for(const k in t.r){const u=unit(k);c+=u.c*t.r[k];h+=u.h*t.r[k]}return U[i]={c,h}}
 function sim(S,f,T){
  const sl=Array.from({length:S},()=>({free:0,segs:[]})),fin={},st={};
  T.forEach(x=>{fin[x.id]=Array(x.have).fill(0);st[x.id]=0});
@@ -454,17 +453,16 @@ function render(){
  const a0={cnt:{},leaf:{},used:{}};ex(tg,q,a0,{});
  const{a,ids,r}=plan(tg,q,S,f,own);
  const work=ids.reduce((s,i)=>s+a.cnt[i]*hh(i),0),starts=ids.reduce((s,i)=>s+a.cnt[i],0);
- // Enchanted-Liste und Rohliste aus demselben Bedarf
+ // Eine Materialliste: was es als Enchanted gibt, in dieser Form (so wird es gekauft und gerechnet), der Rest wie er ist
  const zeile=(n,m,p)=>({n,q:m,p,t:p==null?0:m*p}),sort=(x,y)=>y.t-x.t;
- const eR=[],rest=[],roh=[],miss=[];
- Object.keys(a.leaf).forEach(k=>{const e=ROH[k];roh.push(zeile(I[k].n,a.leaf[k],P(k)));
-  if(e)eR.push(zeile(I[e].n,Math.ceil(a.leaf[k]/I[e].u-1e-9),P(e)));
-  else{rest.push(zeile(I[k].n,a.leaf[k],P(k)));if(P(k)==null)miss.push(I[k].n+' ('+nf(a.leaf[k])+'×)')}});
- const sum=l=>l.reduce((s,x)=>s+x.t,0),cost=sum(eR)+sum(rest);
+ const mat=[],miss=[];
+ Object.keys(a.leaf).forEach(k=>{const e=ROH[k];
+  if(e)mat.push(zeile(I[e].n,Math.ceil(a.leaf[k]/I[e].u-1e-9),P(e)));
+  else{mat.push(zeile(I[k].n,a.leaf[k],P(k)));if(P(k)==null)miss.push(I[k].n+' ('+nf(a.leaf[k])+'×)')}});
+ const sum=l=>l.reduce((s,x)=>s+x.t,0),cost=sum(mat);
  const tab=l=>l.sort(sort).map(x=>'<tr><td>'+x.n+'</td><td>'+nf(x.q)+'</td><td>'+(x.p==null?'–':nf(x.p))+'</td><td>'+(x.p==null?'–':nf(x.t))+'</td></tr>').join('');
  const kopf='<tr><th>Name</th><th>Menge</th><th>Preis</th><th>Gesamt</th></tr>',fuss=(c,n,v)=>'<tr class="'+c+'"><td>'+n+'</td><td></td><td></td><td>'+nf(v)+'</td></tr>';
- $('en').innerHTML=kopf+(tab(eR)||'<tr><td>Kein Enchanted-Material nötig</td><td></td><td></td><td></td></tr>')+(eR.length?fuss('s','Enchanted-Material',sum(eR)):'')+(rest.length?fuss('s','Übriges Material',sum(rest)):'')+fuss('g','Gesamt',cost);
- $('pr').innerHTML=kopf+tab(roh)+fuss('g','Gesamt',sum(roh));
+ $('en').innerHTML=kopf+(tab(mat)||'<tr><td>Kein Material nötig</td><td></td><td></td><td></td></tr>')+fuss('g','Gesamt',cost);
  $('np').textContent=miss.length?'Ohne Preis, nicht handelbar: '+miss.join(', '):'';
  const val=V(tg)!=null?V(tg)*q:null,dif=val==null?null:val-unit(tg).c*q;
  $('sum').innerHTML=[['Gesamtdauer',r.end?fmt(r.end):'fertig'],['Profit nach Steuern',dif==null?'–':nf(dif),dif==null?'':dif>=0?'pos':'neg'],['Marktwert',val==null?'unbekannt':nf(B(tg)*q)],['Materialkosten',nf(cost)],['Steuern',val==null?'–':nf(X(tg)*q)],['Forge-Zeit auf 1 Slot',fmt(work*f)],['Forge-Starts',nf(starts)]].map(x=>'<div class="card '+(x[2]||'')+'">'+x[0]+'<b>'+x[1]+'</b></div>').join('');
@@ -564,6 +562,7 @@ const bname=id=>{if(NAME[id])return NAME[id];let m;if(m=id.match(/^ENCHANTMENT_(
  if(m=id.match(/^(SHARD|ESSENCE)_(.+)$/))return gross(m[2])+' '+gross(m[1]);return gross(id)};
 let bsel=null,bzahl=25;
 const BE=['bs','bb','bh','bq','bu','b1m','b2m','bo','cw','cm','cs'],bset=get('fp3bz',{});BE.forEach(i=>{if(i!=='bs'&&bset[i]!=null)$(i).value=bset[i]});
+const bbKurz=()=>{const v=kmb($('bb').value);if(v>=0)$('bb').value=kurzG(v)};bbKurz();$('bb').addEventListener('change',bbKurz);
 const pf=n=>n<1e4?n.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1}):nf(n);
 function flips(){
  const T=$('bf');if(!BF){T.innerHTML='<tr><th>Item</th></tr><tr><td>Bazaar noch nicht geladen</td></tr>';$('bn').textContent='Flip-Rechner';$('bc').innerHTML='';$('bmehr').hidden=true;return}
@@ -3135,7 +3134,7 @@ const loadPets=()=>loadCo();
 function pets(){
  const f=opt(),sk=$('pk').value,xs=num('px',1,1e12),l=[];
  for(const k in PP.p){const[t,r]=k.split('|'),[lo,hi,vl,v]=PP.p[k],n=pname(t);if(!(lo>0&&hi>0)||sk&&PSK[t][0]!==sk||f.such&&!n.toLowerCase().includes(f.such))continue;
-  const s=ahTax(hi),g=hi-s-lo,xp=pxp(t,r);if(!f.such&&(g<=0||v<f.vt||lo>f.ganz))continue;l.push({id:k,t,r,n,lo,hi,s,g,xp,v,vl,cx:g/xp,d:xp/xs})}
+  const s=ahTax(hi),g=hi-s-lo,xp=pxp(t,r);/* alle Pets mit beiden Preisen zeigen, auch ohne Gewinn (Karl 03.12.2026) */l.push({id:k,t,r,n,lo,hi,s,g,xp,v,vl,cx:g/xp,d:xp/xs})}
  const nm=x=>x.n+' '+STUFE[x.r];
  male(['Pet','Skill','Kauf Lvl 1–10','Verkauf Lvl max','Gewinn','XP','Coins je XP','Dauer','Verkäufe/<wbr>Tag'],auf(0,$('po').value)(l),x=>[nm(x)+eigen(x.t,x.r),gross(PSK[x.t][0]),nf(x.lo),nf(x.hi),nf(x.g),nf(x.xp),[x.cx.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}),'gr'],[fmt(x.d),'ze'],vh(x.v)],'Kein Pet gefunden',
   w=>({n:nm(w),s:gross(PSK[w.t][0])+', Lvl '+pmax(w.t),k:[['Coins je XP',w.cx.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}),w.g>=0?'pos':'neg'],['Kauf Lvl 1–10',nf(w.lo)],['Verkauf Lvl '+pmax(w.t),nf(w.hi)],['Gewinn nach Steuern',nf(w.g)],['XP',nf(w.xp)],['Gewinn je Std',nf(w.g/w.d)],['Dauer',fmt(w.d)]]}))}
@@ -3175,11 +3174,11 @@ const accStand=()=>put('fp3@'+(ACC.a||''),{own:{...own},hu:{...HU},bb:$('bb').va
 const accSatz=()=>{const a=ACC.l.find(x=>x.u===ACC.a);return a&&a.ps&&(a.ps.find(p=>p[0]===a.p)||a.ps[0])};
 // Mod-Daten in Budget und Quick Forge übernehmen (Besitz nie, den trägt man von Hand ein), aber nur was sich seit dem letzten Mal geändert hat
 function accDaten(){const p=accSatz();if(!p){ACC.d=null;return}const d=p[2],v=ACC.d||{},neu=(k)=>JSON.stringify(d[k])!==JSON.stringify(v[k]);
- if(d.g>0&&neu('g')){$('bb').value=d.g;bset.bb=d.g;put('fp3bz',bset)}if(d.q&&neu('q'))$('qf').value=d.q;
+ if(d.g>0&&neu('g')){$('bb').value=kurzG(d.g);bset.bb=d.g;put('fp3bz',bset)}if(d.q&&neu('q'))$('qf').value=d.q;
  ACC.d=d;accStand()}
 function accWechsel(u,neu){
  if(ACC.a!==u||neu){accStand();ACC.a=u;const s=get('fp3@'+(u||''),null)||(neu?{own:{...own},hu:{...HU},bb:$('bb').value}:{own:{},hu:{},bb:$('bb').value});
-  [own,HU].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));Object.assign(own,s.own);Object.assign(HU,s.hu);ACC.d=s.d||null;$('qf').value=(ACC.d&&ACC.d.q)||s.qf||(neu?$('qf').value:30);if(s.bb!=null){$('bb').value=s.bb;bset.bb=s.bb;put('fp3bz',bset)}accSave();accDaten();accStand();save()}
+  [own,HU].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));Object.assign(own,s.own);Object.assign(HU,s.hu);ACC.d=s.d||null;$('qf').value=(ACC.d&&ACC.d.q)||s.qf||(neu?$('qf').value:30);if(s.bb!=null){$('bb').value=kurzG(kmb(s.bb)||0);bset.bb=$('bb').value;put('fp3bz',bset)}accSave();accDaten();accStand();save()}
  accBild();render()}
 // Einmalig: früher aus dem Spiel übernommenen Besitz wieder herausnehmen
 function accRein(){if(get('fp3rein',0))return;const o=(get('fp3@',null)||{}).own||{};ACC.l.forEach(a=>{(a.ps||[]).forEach(p=>delete p[2].own);const s=get('fp3@'+a.u,null);if(!s||!s.d||!s.d.own)return;
