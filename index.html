@@ -183,7 +183,7 @@ body:not(.bar) #bar{opacity:0;pointer-events:none;transition:opacity .25s .25s}
 <label class="f" data-v="y">Mayor<select id="ym"></select></label>
 <label class="f" data-v="y">Kaufen<select id="ys"><option value="v">vor Amtsantritt</option><option value="i">im Amt</option></select></label>
 <label class="f" data-v="y">Zeigen<select id="yr"><option value="g">mit Gewinn</option><option value="v">fallende Preise</option><option value="x">alles</option></select></label>
-<button class="p bzl" id="lv2" data-v="bcksy">Preise laden</button><button class="p" id="lp" data-v="p">Pet-Preise laden</button>
+
 </div>
 
 <div class="panel row" id="wahl">
@@ -191,8 +191,6 @@ body:not(.bar) #bar{opacity:0;pointer-events:none;transition:opacity .25s .25s}
 <label class="f">Menge<input id="qt" type="number" min="1" max="30" value="1"></label>
 <label class="f">Slots<input id="sl" type="number" min="1" max="7" value="7"></label>
 <label class="f">Quick Forge %<input id="qf" type="number" min="0" max="50" value="30"></label>
-<button class="p bzl" id="lv">Bazaar laden</button>
-<button id="la"></button>
 </div>
 
 <div class="panel cards" id="sum" data-m="f" data-tab="Kennzahlen"></div>
@@ -379,10 +377,9 @@ let BF=null,BM=new Map();const ACC={l:[],a:null,x:[],d:null,...get('fp3acc',{})}
 const getJ=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return JSON.parse((await r.text()).replace(/<|\\u003c/gi,'‹'))};
 const zeit=t=>{const d=new Date(t),h=d.toDateString()===new Date().toDateString();return(h?'':d.toLocaleDateString(LOC,{day:'2-digit',month:'2-digit'})+' ')+d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})};
 function status(){standZeigen();
- const w=modus,q=w==='f'?AH.t:w==='p'?PP.t:'ck'.includes(w)?CO.t:0;$('ps').innerHTML=(w==='p'?'':'<span>Bazaar <b>'+zeit(BZ.t)+'</b></span>')+(q?'<span>'+(w==='p'?'Pets':w==='k'?'Kat':'Auktionshaus')+' <b>'+zeit(q)+'</b></span>':'')+(w==='b'?'':'<span>Daten: '+(w==='s'?'Hypixel, SkyShards':w==='k'?'Hypixel, Wiki':'Hypixel')+'</span>')+(busy?'<span>'+busy+'</span>':'')+(err?'<span class="err">'+err+'</span>':'');
- $('la').textContent='Auktionshaus laden ('+{h:'57',e:'0,2'}[$('as').value]+' MB)'}
+ const w=modus,q=w==='f'?AH.t:w==='p'?PP.t:'ck'.includes(w)?CO.t:0;$('ps').innerHTML=(w==='p'?'':'<span>Bazaar <b>'+zeit(BZ.t)+'</b></span>')+(q?'<span>'+(w==='p'?'Pets':w==='k'?'Kat':'Auktionshaus')+' <b>'+zeit(q)+'</b></span>':'')+(w==='b'?'':'<span>Daten: '+(w==='s'?'Hypixel, SkyShards':w==='k'?'Hypixel, Wiki':'Hypixel')+'</span>')+(busy?'<span>'+busy+'</span>':'')+(err?'<span class="err">'+err+'</span>':'');}
 async function loadBz(){
- document.querySelectorAll('.bzl').forEach(b=>b.disabled=true);err='';
+ err='';
  try{const j=await getJ('https://api.hypixel.net/v2/skyblock/bazaar'),p={},bad=[];
   IDS.forEach(id=>{const q=j.products[id]&&j.products[id].quick_status;
    if(q&&(q.buyPrice>0||q.sellPrice>0))p[id]=[q.buyPrice||q.sellPrice,q.sellPrice||q.buyPrice];
@@ -390,7 +387,7 @@ async function loadBz(){
   BF=Object.entries(j.products).map(([id,x])=>{const k=x.sell_summary[0],v=x.buy_summary[0],q=x.quick_status;return k&&v&&{id,k:k.pricePerUnit,v:v.pricePerUnit,a:q.sellMovingWeek/168,b:q.buyMovingWeek/168}}).filter(Boolean);
   BM=new Map(BF.map(x=>[x.id,x]));BZ={t:Date.now(),p};if(bad.length)err='Ohne neuen Preis: '+bad.join(', ')
  }catch(e){err='Bazaar nicht geladen: '+e.message}
- document.querySelectorAll('.bzl').forEach(b=>b.disabled=false);render()}
+ render()}
 // Auktionen tragen das Item als gepacktes NBT; daraus kommt die eindeutige ID
 function nbt(u){const d=new DataView(u.buffer,u.byteOffset),T=new TextDecoder();let o=0;
  const str=()=>{const n=d.getUint16(o);o+=2+n;return T.decode(u.subarray(o-n,o))};
@@ -406,7 +403,7 @@ async function item(b){const s=atob(typeof b==='string'?b:b.data),u=Uint8Array.f
  const r=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
  const i=nbt(r).i[0];return{id:i.tag.ExtraAttributes.id,n:i.Count||1}}
 async function loadAh(){
- $('la').disabled=true;err='';
+ err='';
  try{
   if($('as').value==='e'){const j=await holDaten(true),p={},v={},pet=id=>j.pt[id.slice(4)+'|LEGENDARY']||[];AHN.forEach(([,id])=>{const z=id.startsWith('PET_')?pet(id)[0]:j.p[id],w=id.startsWith('PET_')?pet(id)[2]:j.v[id];if(z>0)p[id]=z;else if(AH.p[id])p[id]=AH.p[id];if(w!=null)v[id]=w});AH={t:j.t,p,v}}
   else{
@@ -423,7 +420,7 @@ async function loadAh(){
    AHN.forEach(([,id])=>{if(!p[id]&&AH.p[id])p[id]=AH.p[id]});AH={t:now,p}}
   put('fp3ah',AH)
  }catch(e){err='Auktionshaus nicht geladen: '+e.message}
- busy='';$('la').disabled=false;render()}
+ busy='';render()}
 
 // ---------- Rechnen ----------
 $('tg').innerHTML=Object.keys(GR).map(g=>'<optgroup label="'+GR[g]+'">'+Object.keys(I).filter(k=>I[k].g===g).map(k=>'<option value="'+k+'"'+(k==='X6'?' selected':'')+'>'+I[k].n+'</option>').join('')+'</optgroup>').join('');
@@ -506,7 +503,6 @@ const beschrifte=i=>{const[h,...z]=$(i).rows;z.forEach(r=>[...r.cells].forEach((
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-t]'),b=$('tip');if(!t){b.style.display='none';return}
  const[x,y]=t.dataset.t.split('|');b.innerHTML='<b>'+x+'</b><br>'+y;b.style.display='block';b.style.left=Math.min(innerWidth-b.offsetWidth-8,e.clientX+14)+'px';b.style.top=Math.max(8,e.clientY-b.offsetHeight-12)+'px'});
 ['tg','qt','sl','qf','tx'].forEach(i=>$(i).oninput=render);['bm','sm'].forEach(i=>$(i).onchange=render);
-$('lv').onclick=loadBz;$('lv2').onclick=()=>{loadBz();if('ckp'.includes(modus))loadCo();if(modus==='y')loadEl()};$('la').onclick=loadAh;
 $('as').value=get('fp3as','e')==='h'?'h':'e';$('as').onchange=()=>{put('fp3as',$('as').value);status()};
 let tmr=null;$('au').onchange=()=>{clearInterval(tmr);if($('au').checked)tmr=setInterval(loadBz,60000)};
 // ---------- Seitenleiste: Umschalter Forge/Bazaar, Tabs ziehen und ein-/ausschalten ----------
@@ -3145,7 +3141,6 @@ const XPL=[100,110,120,130,145,160,175,190,210,230,250,275,300,330,360,400,440,4
 let PP=get('fp3pp',null);const PP0={"t":1796300319640,"p":{"AMMONITE|LEGENDARY":[3490000,10000000,0,0],"ARMADILLO|LEGENDARY":[300000,16968999,0,0],"ARMADILLO|MYTHIC":[10800000,24999999,0,0],"BABY_YETI|COMMON":[1000000,4000000,0,0],"BABY_YETI|LEGENDARY":[17899999,18899999,0,0],"BABY_YETI|MYTHIC":[34500000,53555555,0,0],"BAL|EPIC":[750000,15000000,0,0],"BAL|LEGENDARY":[3990000,16800000,0,0],"BAT|LEGENDARY":[13999999,23500000,0,0],"BAT|MYTHIC":[14990000,25829999,0,0],"BEE|LEGENDARY":[2990000,21000000,0,0],"BEE|RARE":[767676,22000000,0,0],"BLACK_CAT|LEGENDARY":[34000000,39999999,0,0],"BLACK_CAT|MYTHIC":[37999999,50000000,0,0],"BLAZE|LEGENDARY":[24000000,43900000,0,0],"BLUE_WHALE|LEGENDARY":[21999000,29100000,0,0],"BLUE_WHALE|RARE":[1400000,9000000,0,0],"CHICKEN|COMMON":[150000,15500000,0,0],"CHICKEN|LEGENDARY":[1400000,21699998,0,0],"CROW|EPIC":[18900000,37500000,0,0],"CROW|LEGENDARY":[45000000,61000000,0,0],"DOLPHIN|EPIC":[2500000,19999998,0,0],"DOLPHIN|LEGENDARY":[14000000,24000000,0,0],"DOLPHIN|RARE":[500000,4000000,0,0],"ELEPHANT|COMMON":[1000000,10000000,0,0],"ELEPHANT|LEGENDARY":[15999999,15300000,0,0],"ELEPHANT|MYTHIC":[66800000,55000000,0,0],"ENDERMAN|EPIC":[399000,14222222,0,0],"ENDERMAN|LEGENDARY":[41400000,49000000,0,0],"ENDERMAN|MYTHIC":[50000000,46436648,0,0],"ENDERMITE|COMMON":[1500000,21990000,0,0],"ENDERMITE|MYTHIC":[9000000,21900000,0,0],"ENDER_DRAGON|EPIC":[80000000,89000000,0,0],"ENDER_DRAGON|LEGENDARY":[399990000,445000000,0,0],"FLYING_FISH|EPIC":[600000,11000000,0,0],"FLYING_FISH|LEGENDARY":[10000000,16999998,0,0],"FLYING_FISH|MYTHIC":[33000000,39999999,0,0],"FROG|EPIC":[8000000,11000000,0,0],"FROG|LEGENDARY":[9500000,12899999,0,0],"FROG|MYTHIC":[62000000,55500000,0,0],"FROG|RARE":[7500000,14500000,0,0],"GHOUL|EPIC":[99999,16000000,0,0],"GHOUL|LEGENDARY":[2000000,17500000,0,0],"GIRAFFE|LEGENDARY":[19949997,23898000,0,0],"GIRAFFE|RARE":[999999,22000000,0,0],"GLACITE_GOLEM|COMMON":[800000,2500000,0,0],"GLACITE_GOLEM|EPIC":[10290000,23000000,0,0],"GLACITE_GOLEM|LEGENDARY":[34200000,42000000,0,0],"GLACITE_GOLEM|RARE":[7777777,20000000,0,0],"GLACITE_GOLEM|UNCOMMON":[4000000,17000000,0,0],"GOLDEN_DRAGON|LEGENDARY":[619900000,759000000,0,0],"GOLEM|LEGENDARY":[8500000,30000000,0,0],"GRIFFIN|EPIC":[34000000,43000000,0,0],"GRIFFIN|LEGENDARY":[87999999,83000000,0,0],"GRIFFIN|MYTHIC":[191111110,155000000,0,0],"GRIFFIN|RARE":[13250000,17000000,0,0],"GRIFFIN|UNCOMMON":[4900000,23000000,0,0],"GUARDIAN|EPIC":[165000,4000000,0,0],"GUARDIAN|LEGENDARY":[689999,6300000,0,0],"GUARDIAN|MYTHIC":[6850000,12300000,0,0],"HERMIT_CRAB|LEGENDARY":[12800000,18300000,0,0],"HERMIT_CRAB|MYTHIC":[29480000,32000000,0,0],"HORSE|LEGENDARY":[1600000,29500000,0,0],"HOUND|LEGENDARY":[12000000,32000000,0,0],"JADE_DRAGON|LEGENDARY":[624000000,699000000,0,0],"JERRY|MYTHIC":[2500000,35989997,0,0],"LION|EPIC":[8500000,19000000,0,0],"LION|LEGENDARY":[24696967,29760000,0,0],"LION|RARE":[1800000,15900000,0,0],"MAGMA_CUBE|EPIC":[1000000,21000000,0,0],"MAGMA_CUBE|LEGENDARY":[9999999,44000000,0,0],"MEGALODON|LEGENDARY":[11000000,19900000,0,0],"MITHRIL_GOLEM|LEGENDARY":[3399999,14799999,0,0],"MITHRIL_GOLEM|MYTHIC":[4900000,22000000,0,0],"MONKEY|LEGENDARY":[19699999,21898989,0,0],"MOOSHROOM_COW|LEGENDARY":[6380000,8999000,0,0],"MOSQUITO|COMMON":[38000000,40000000,0,0],"MOSQUITO|LEGENDARY":[81000000,99000000,0,0],"MOSQUITO|UNCOMMON":[47000000,104500000,0,0],"OCELOT|EPIC":[2000000,8300000,0,0],"OCELOT|LEGENDARY":[3681499,8609000,0,0],"ORCHID_MANTIS|COMMON":[4499998,16750000,0,0],"ORCHID_MANTIS|LEGENDARY":[69000000,89999999,0,0],"ORCHID_MANTIS|UNCOMMON":[15999999,76000000,0,0],"PARROT|LEGENDARY":[43999999,53000000,0,0],"PHOENIX|SPECIAL":[52000000,64999999,0,0],"PHOENIX|VERY_SPECIAL":[109999000,127097897,0,0],"PIGMAN|LEGENDARY":[14900000,43000000,0,0],"PIG|COMMON":[500000,25000000,0,0],"PIG|LEGENDARY":[15000000,29000000,0,0],"PRECURSOR_DRONE|LEGENDARY":[3300000,9900000,0,0],"RABBIT|EPIC":[2400000,7000000,0,0],"RABBIT|LEGENDARY":[3499000,10000000,0,0],"RABBIT|MYTHIC":[6000000,14000000,0,0],"RAT|LEGENDARY":[50000,23000000,0,0],"RAT|MYTHIC":[65000000,90000000,0,0],"REINDEER|LEGENDARY":[289999,5000000,0,0],"ROCK|EPIC":[2500000,4500000,0,0],"ROCK|LEGENDARY":[10000000,39999000,0,0],"ROCK|RARE":[500000,1200000,0,0],"SCATHA|EPIC":[76477524,88399000,0,0],"SCATHA|LEGENDARY":[235000000,264000000,0,0],"SCATHA|RARE":[48000000,48900000,0,0],"SEAL|LEGENDARY":[67999000,74000000,0,0],"SHEEP|COMMON":[450000,7000000,0,0],"SHEEP|LEGENDARY":[4500000,6850000,0,0],"SILVERFISH|LEGENDARY":[999000,7700000,0,0],"SKELETON_HORSE|LEGENDARY":[1600000,20290000,0,0],"SKELETON|LEGENDARY":[4000000,18000000,0,0],"SLOTH|COMMON":[1000000,4500000,0,0],"SLOTH|LEGENDARY":[12600000,17600000,0,0],"SLUG|EPIC":[896000,12900000,0,0],"SLUG|LEGENDARY":[5649999,15000000,0,0],"SNAIL|LEGENDARY":[7199999,21000000,0,0],"SNOWMAN|LEGENDARY":[2750000,28000000,0,0],"SNOWMAN|MYTHIC":[13660000,48888888,0,0],"SPIDER|LEGENDARY":[6000000,35666666,0,0],"SPIDER|MYTHIC":[11500000,30000000,0,0],"SPIRIT|LEGENDARY":[5770000,28700000,0,0],"SQUID|COMMON":[44443,12000000,0,0],"SQUID|LEGENDARY":[21000000,27999999,0,0],"TARANTULA|EPIC":[249777,10000000,0,0],"TARANTULA|LEGENDARY":[499999,15000000,0,0],"TARANTULA|MYTHIC":[5319401,22222222,0,0],"TIGER|EPIC":[5000000,14000000,0,0],"TIGER|LEGENDARY":[20467000,44900000,0,0],"TURTLE|LEGENDARY":[24990000,51000000,0,0],"WITCH|COMMON":[7300000,15000000,0,0],"WITHER_SKELETON|LEGENDARY":[5600000,16000000,0,0],"WOLF|LEGENDARY":[4000000,17200000,0,0],"ZOMBIE|LEGENDARY":[1400000,20000000,0,0]}};if(!PP||PP.t<PP0.t)PP=PP0;
 const pmax=t=>PSK[t][1]||100,pxp=(t,r)=>{const m=pmax(t),o=t==='BINGO'?0:OFF[r];let s=0;for(let i=0;i<Math.min(m,100)-1;i++)s+=XPL[o+i];if(m>100)s+=5555+(m-102)*1886700;return s/(PSK[t][2]||1)};
 const plev=(t,r,e)=>{let l=1,s=0;const o=OFF[r]??20;while(l<100&&e>=(s+=XPL[o+l-1]))l++;return l},eigen=(t,r)=>{const p=ACC.d&&ACC.d.pe&&ACC.d.pe.filter(x=>x[0]===t&&x[1]===r).sort((a,b)=>b[2]-a[2])[0];return p?'<small>im Besitz: Lvl '+plev(t,r,p[2])+'</small>':''};
-const loadPets=()=>loadCo();
 function pets(){
  const f=opt(),sk=$('pk').value,xs=num('px',1,1e12),l=[];
  for(const k in PP.p){const[t,r]=k.split('|'),[lo,hi,vl,v]=PP.p[k],n=pname(t);if(r!=='LEGENDARY'&&r!=='MYTHIC'||!(lo>0&&hi>0)||sk&&PSK[t][0]!==sk||f.such&&!n.toLowerCase().includes(f.such))continue;
@@ -3181,7 +3176,7 @@ function mayor(){
  male(['Item','Preis jetzt','Änderung früher','Treffer','Erwarteter Preis','Gewinn je Stück','Rendite'],l,x=>[ort(x),pf(x.p)+ueI(x.id),[pz(x.c),x.c>=0?'gr':'ro'],x.t+' von '+x.n,pf(x.vk),pf(x.g),[pz(x.m),x.m>=0?'gr':'ro']],'Nichts gefunden',
   w=>({n:ort(w)+' bei '+M,s:per,k:[['Änderung früher',pz(w.c),w.c>=0?'pos':'neg'],['Preis jetzt',pf(w.p)],['Erwarteter Preis',pf(w.vk)],['Treffer',w.t+' von '+w.n],['Gewinn je Stück',pf(w.g)],['Rendite nach Steuern',pz(w.m)],['Nächster Mayor in',bis]],mk:['Amtsantritt','Davor','Im Amt','Danach'],
    m:w.z.slice().reverse().map(x=>[new Date(MT-(528-x[0])*MJ).toLocaleDateString(LOC,{day:'2-digit',month:'2-digit',year:'2-digit'}),...[1,2,3].map(i=>x[i]?pf(x[i]):'–')])}),true)}
-$('lp').onclick=loadPets;$('ym').onchange=()=>{ywahl=$('ym').value;if(EL)$('ys').value=EL.m.name===ywahl?'i':'v';bzahl=25;liste()};['ys','yr'].forEach(i=>$(i).onchange=()=>{bzahl=25;liste()});
+$('ym').onchange=()=>{ywahl=$('ym').value;if(EL)$('ys').value=EL.m.name===ywahl?'i':'v';bzahl=25;liste()};['ys','yr'].forEach(i=>$(i).onchange=()=>{bzahl=25;liste()});
 ['pk','po','px','kb','ko','vt','cr','ba'].forEach(i=>{if(bset[i]!=null)$(i).value=bset[i];$(i).oninput=()=>{bzahl=25;bset[i]=$(i).value;put('fp3bz',bset);liste()}});
 // Datenstand in der Leiste: wann was zuletzt kam; der Knopf holt alles neu (Karl 03.12.2026)
 function standZeigen(){const S0={"k":1796299498208,"s":1796292780936,"y":1796293667611},n=Date.now(),vor=t=>{if(!(t>0))return'–';const m=(n-t)/6e4;return m<1?'gerade':m<60?'vor '+Math.floor(m)+' Min':m<1440?'vor '+Math.floor(m/60)+' Std':new Date(t).toLocaleDateString(LOC,{day:'2-digit',month:'2-digit'})},ah=Math.max(CO.t||0,PP.t||0,AH.t||0),h=Math.max(CO.h||0,PP.h||0,EJ&&EJ.h||0);
@@ -3208,7 +3203,7 @@ async function neueDaten(){try{const j=await holDaten(true);if(j.t>(CO.t||0)||($
 function aktFertig(){const b=$('akt');warte=0;b.disabled=false;b.classList.remove('dreht');b.lastChild.textContent='Aktualisieren';standZeigen()}
 $('akt').onclick=async()=>{const b=$('akt');if(b.disabled)return;b.disabled=true;b.classList.add('dreht');let w={};
  try{w=await(await fetch(WORKER,{method:'POST'})).json()}catch(e){}
- try{await Promise.all([loadBz(),loadCo(),...($('as').value==='e'?[loadAh()]:[]),...(EL?[loadEl()]:[])])}catch(e){}
+ try{await Promise.all([loadBz(),loadCo(),loadAh(),...(EL?[loadEl()]:[])])}catch(e){}
  if(w.lauf==='gestartet'||w.lauf==='läuft'){warte=Date.now()+4e5;b.lastChild.textContent='Sammelt …'}else aktFertig()};
 setInterval(async()=>{if(warte){if(await neueDaten()||Date.now()>warte)aktFertig()}},2e4);
 setInterval(()=>{if(!warte&&document.visibilityState==='visible')neueDaten()},6e4);
