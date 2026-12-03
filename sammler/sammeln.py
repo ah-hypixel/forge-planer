@@ -10,6 +10,8 @@ STAND = sys.argv[1] if len(sys.argv) > 1 else 'stand.json.gz'
 AUS = sys.argv[2] if len(sys.argv) > 2 else 'ah.json'
 URL = 'https://api.hypixel.net/v2/skyblock/auctions?page='
 TAG = 864e5
+ECHT_MIN = 8
+ECHT_FENSTER = 9e5
 PL = json.load(open(os.path.join(HIER, 'petlevel.json'), encoding='utf-8'))
 
 
@@ -28,6 +30,55 @@ def hol(n):
             print('Seite', n, 'Versuch', k + 1, e)
         time.sleep(2 + 3 * k)
     return None
+
+
+def hol_ended():
+    try:
+        r = urllib.request.Request(URL.replace('auctions?page=', 'auctions_ended'), headers={'User-Agent': 'forge-planer (github.com/ah-hypixel/forge-planer)', 'Accept-Encoding': 'gzip'})
+        with urllib.request.urlopen(r, timeout=60) as a:
+            b = a.read()
+            if a.headers.get('Content-Encoding') == 'gzip':
+                b = gzip.decompress(b)
+        j = json.loads(b)
+        return j if j.get('success') else None
+    except Exception as e:
+        print('auctions_ended:', e)
+        return None
+
+
+def echt_zaehlen(st, e):
+    t = e['lastUpdated']
+    alt = st.get('e_t', 0)
+    if t <= alt:
+        return
+    fenster = min(60000, t - alt) if alt else 60000
+    vorher, z, ids = set(st.get('e_ids', [])), {}, []
+    for a in e.get('auctions', []):
+        ids.append(a['auction_id'][:16])
+        if not a.get('bin') or a['auction_id'][:16] in vorher:
+            continue
+        try:
+            d = nbt(gzip.decompress(base64.b64decode(a['item_bytes'])))
+            ea = extra(d)
+            k = ea and schluessel(ea)
+        except Exception:
+            continue
+        if k:
+            z[k] = z.get(k, 0) + 1
+    st['e'] = [x for x in st.get('e', []) if x[0] > t - TAG] + [[t, fenster, z]]
+    st['e_t'], st['e_ids'] = t, ids
+
+
+def echt_je_tag(st):
+    E = st.get('e', [])
+    w = sum(x[1] for x in E)
+    if w < ECHT_FENSTER:
+        return {}
+    n = {}
+    for _, _, z in E:
+        for k, m in z.items():
+            n[k] = n.get(k, 0) + m
+    return {k: round(m * TAG / w, 1) for k, m in n.items() if m >= ECHT_MIN}
 
 
 def nbt(b):
@@ -155,6 +206,9 @@ def main():
         st = json.load(gzip.open(STAND, 'rt', encoding='utf-8'))
     except Exception:
         st = {'zeit': 0, 'alt': {}, 'weg': {}, 'laeufe': []}
+    e = hol_ended()
+    if e:
+        echt_zaehlen(st, e)
     if fehlt or jetzt <= st['zeit']:
         print('kein Zählen:', 'Seiten fehlen' if fehlt else 'Hypixel nicht neu')
     else:
@@ -178,6 +232,8 @@ def main():
             for k, n in z.items():
                 v[k] = v.get(k, 0) + n
         v = {k: round(n * TAG / spanne, 1) for k, n in v.items()}
+    echt = echt_je_tag(st)
+    v.update(echt)
     aus = {'t': jetzt, 'h': round(spanne / 36e5, 1), 'p': {}, 'v': {}, 'pt': {}}
     for k, p in lb.items():
         if k.startswith('PET:'):
@@ -193,7 +249,7 @@ def main():
         else:
             aus['v'][k] = n
     json.dump(aus, open(AUS, 'w', encoding='utf-8'), separators=(',', ':'))
-    print('ah.json', os.path.getsize(AUS), 'Bytes, Verkaufsdaten über', aus['h'], 'Std')
+    print('ah.json', os.path.getsize(AUS), 'Bytes, Verkaufsdaten über', aus['h'], 'Std;', len(echt), 'Items aus echten Käufen,', round(sum(x[1] for x in st.get('e', [])) / 6e4), 'Min Stichproben')
 
 
 if __name__ == '__main__':
