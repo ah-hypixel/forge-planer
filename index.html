@@ -187,7 +187,7 @@ body:not(.bar) #bar{opacity:0;pointer-events:none;transition:opacity .25s .25s}
 
 <div class="panel row" id="wahl">
 <div class="f wide">Item<button type="button" id="tgb" aria-haspopup="dialog"></button><select id="tg" hidden></select></div>
-<label class="f">Menge<input id="qt" type="number" min="1" max="30" value="1"></label>
+<label class="f">Menge<input id="qt" type="number" min="1" max="100" value="1"></label>
 <label class="f">Slots<input id="sl" type="number" min="1" max="7" value="7"></label>
 <label class="f">Quick Forge %<input id="qf" type="number" min="0" max="50" value="30"></label>
 </div>
@@ -454,7 +454,7 @@ function plan(tg,q,S,f,own){
 const FEST={RD:1,RT:2,RM:3,GP:4,MP:5,DM:6,GM:7};
 function render(){
  U={};status();
- const tg=$('tg').value,q=num('qt',1,30),S=num('sl',1,7),f=1-num('qf',0,50)/100;
+ const tg=$('tg').value,q=num('qt',1,100),S=num('sl',1,7),f=1-num('qf',0,50)/100;
  const a0={cnt:{},leaf:{},used:{}};ex(tg,q,a0,{});
  const{a,ids,r}=plan(tg,q,S,f,own);
  const work=ids.reduce((s,i)=>s+a.cnt[i]*hh(i),0),starts=ids.reduce((s,i)=>s+a.cnt[i],0);
@@ -3220,7 +3220,7 @@ setInterval(()=>{if(!warte&&document.visibilityState==='visible')neueDaten()},6e
 setInterval(standZeigen,3e4);
 const frisch=()=>{if('ckp'.includes(modus)&&Date.now()-(CO.z||0)>3e5)loadCo();if(modus==='y'&&(!EL||Date.now()-EL.t>6e5))loadEl()};
 // Mod: Code aus den Forge-Starts in der Reihenfolge der Slot-Ansicht, Namen und Kategorien wie im Forge-Menü im Spiel
-const modcode=()=>{const kat={},q=[];MCD.w.forEach(([c,l])=>l.forEach(([,k])=>kat[k]=c));PLANR.r.sl.flatMap(s=>s.segs).sort((a,b)=>a.s-b.s).forEach(z=>{const n=MCD.n[z.g].replace(/§./g,'').replace(/’/g,"'").replace(/[^\w'\-. ]/g,'').trim(),p=q[q.length-1];p&&p[1]===n?p[2]++:q.push([kat[z.g],n,1])});return'FP1:'+btoa(JSON.stringify({s:PLANR.S,q}))};
+const modcode=()=>{const kat={},q=[],m={};MCD.w.forEach(([c,l])=>l.forEach(([,k])=>kat[k]=c));PLANR.r.sl.flatMap(s=>s.segs).sort((a,b)=>a.s-b.s).forEach(z=>{const n=MCD.n[z.g].replace(/§./g,'').replace(/’/g,"'").replace(/[^\w'\-. ]/g,'').trim(),p=q[q.length-1];p&&p[1]===n?p[2]++:q.push([kat[z.g],n,1]);if(!m[n])m[n]=Object.entries(I[z.g].r||{}).filter(([k])=>I[k]&&I[k].id&&!I[k].f&&I[k].id!=='=1'&&BZ.p&&BZ.p[I[k].id]).map(([k,v])=>[I[k].id,I[k].n,v])});return'FP1:'+btoa(unescape(encodeURIComponent(JSON.stringify({s:PLANR.S,q,m}))))};
 if($('mcopy')){$('mcopy').onclick=async()=>{const b=$('mcopy');try{await navigator.clipboard.writeText(modcode());b.textContent='Kopiert'}catch(e){b.textContent='Kopieren ging nicht'}setTimeout(()=>b.textContent='Plan für die Mod kopieren',1800)}}
 loadMay();loadSn();setInterval(loadSn,3e5);
 // ---------- Accounts ----------
