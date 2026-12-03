@@ -38,6 +38,7 @@ jobs:
           if git fetch -q --depth 1 origin daten; then
             git show FETCH_HEAD:stand.json.gz > stand.json.gz
             git show FETCH_HEAD:mayor_stand.json > mayor_stand.json 2>/dev/null || rm -f mayor_stand.json
+            git show FETCH_HEAD:schnitt_stand.json.gz > schnitt_stand.json.gz 2>/dev/null || rm -f schnitt_stand.json.gz
             echo "ok=1" >> "$GITHUB_OUTPUT"
           else
             r=0; git ls-remote --exit-code --heads origin daten > /dev/null || r=$?
@@ -52,10 +53,15 @@ jobs:
         continue-on-error: true
         run: python3 sammler/mayor.py mayor_stand.json ah.json mayor.json
 
+      # 7-Tage-Schnitt je Item (Karl 03.12.2026: sehen, ob etwas gerade überteuert ist)
+      - name: Schnitt
+        continue-on-error: true
+        run: python3 sammler/schnitt.py schnitt_stand.json.gz ah.json schnitt.json
+
       - name: Stand sichern
         if: steps.st.outputs.ok == '1'
         run: |
-          mkdir -p /tmp/d && cp stand.json.gz ah.json /tmp/d/ && if [ -f mayor_stand.json ]; then cp mayor_stand.json /tmp/d/; fi && cd /tmp/d
+          mkdir -p /tmp/d && cp stand.json.gz ah.json /tmp/d/ && for f in mayor_stand.json schnitt_stand.json.gz; do if [ -f $f ]; then cp $f /tmp/d/; fi; done && cd /tmp/d
           git init -q -b daten && git add .
           git -c user.name=ah-hypixel -c user.email=364388654+ah-hypixel@users.noreply.github.com commit -qm "Stand"
           git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" daten
@@ -63,7 +69,7 @@ jobs:
       - name: Seite zusammenstellen
         run: |
           mkdir -p seite/daten && cp index.html seite/ && cp ah.json seite/daten/
-          if [ -f mayor.json ]; then cp mayor.json seite/daten/; fi
+          for f in mayor.json schnitt.json; do if [ -f $f ]; then cp $f seite/daten/; fi; done
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
