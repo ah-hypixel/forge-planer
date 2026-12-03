@@ -1,0 +1,53 @@
+name: Daten
+
+# Alle 15 Minuten das Auktionshaus bei Hypixel sammeln und die Seite mit frischen Daten veröffentlichen.
+# Der Stand für die Verkaufszählung liegt im Zweig "daten" (wird jedes Mal ersetzt, wächst nicht).
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daten
+  cancel-in-progress: false
+
+jobs:
+  sammeln:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Stand vom letzten Lauf
+        run: |
+          if git fetch -q --depth 1 origin daten; then git show FETCH_HEAD:stand.json.gz > stand.json.gz; fi
+
+      - name: Auktionshaus sammeln
+        run: python3 sammler/sammeln.py stand.json.gz ah.json
+
+      - name: Stand sichern
+        run: |
+          mkdir -p /tmp/d && cp stand.json.gz ah.json /tmp/d/ && cd /tmp/d
+          git init -q -b daten && git add stand.json.gz ah.json
+          git -c user.name=ah-hypixel -c user.email=364388654+ah-hypixel@users.noreply.github.com commit -qm "Stand"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" daten
+
+      - name: Seite zusammenstellen
+        run: mkdir -p seite/daten && cp index.html seite/ && cp ah.json seite/daten/
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: seite
+      - id: d
+        uses: actions/deploy-pages@v5
