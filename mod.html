@@ -34,6 +34,9 @@ ul,ol{margin:0;padding-left:20px}li{margin:3px 0}
 a{color:var(--orange)}
 table{border-collapse:collapse;width:100%}td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}tr:first-child td{border-top:0}
 td:first-child{white-space:nowrap;padding-right:22px;width:1%}
+input{font:inherit;font-size:15px;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;flex:1 1 220px;max-width:340px}
+input:focus{outline:2px solid var(--pink);outline-offset:1px}
+button.btn{cursor:pointer}button.btn:disabled{opacity:.6}
 code{white-space:nowrap;font:600 14px/1.3 ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:7px;padding:2px 7px}
 </style>
 </head>
@@ -44,97 +47,36 @@ code{white-space:nowrap;font:600 14px/1.3 ui-monospace,"Cascadia Code",Consolas,
 <div><h1>Forge Planner Mod</h1><p>v0.2.1 · Minecraft 26.1 – 26.2 · Fabric</p></div>
 </header>
 
-<section>
-<div class="row">
-<a class="btn p" href="forge-planner-0.2.1.jar" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download v0.2.1</span><span lang="de">Herunterladen v0.2.1</span></a>
+<section id="tor">
+<form id="pf" class="row">
+<input id="pw" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password">
+<button class="btn p" id="pb"><span lang="en">Unlock</span><span lang="de">Entsperren</span></button>
 <a class="btn" href="./"><span lang="en">Back to the planner</span><span lang="de">Zurück zum Planer</span></a>
-</div>
-<p class="leise"><span lang="en">Needs Fabric Loader and Fabric API.</span><span lang="de">Braucht Fabric Loader und Fabric API.</span></p>
+</form>
+<p class="warn" id="pm" hidden></p>
 </section>
-
-<div class="zwei">
-<section>
-<h2>AH flipper</h2>
-<ul lang="en">
-<li>Checks the newest auctions on Hypixel once a minute.</li>
-<li>Cheap Buy-It-Now offers show up in chat: price, profit after AH fees, margin, sales per day.</li>
-<li>Click the line and the auction opens. You buy it yourself.</li>
-<li>Compared with the lowest BIN, the 7-day average and the other fresh offers, so a price drop is not a bargain.</li>
-<li>You set min profit, min margin %, min sales per day and max price.</li>
-<li>Uses about 77 MB of data per hour while it is on.</li>
-</ul>
-<ul lang="de">
-<li>Prüft einmal pro Minute die neuesten Auktionen bei Hypixel.</li>
-<li>Billige Sofortkauf-Angebote kommen in den Chat: Preis, Gewinn nach AH-Gebühren, Marge, Verkäufe pro Tag.</li>
-<li>Ein Klick auf die Zeile öffnet die Auktion. Kaufen tust du selbst.</li>
-<li>Verglichen mit dem niedrigsten Sofortkauf, dem 7-Tage-Schnitt und den anderen frischen Angeboten, damit ein Preissturz kein Schnäppchen ist.</li>
-<li>Einstellbar: Mindestgewinn, Mindestmarge %, Verkäufe pro Tag, Höchstpreis.</li>
-<li>Braucht etwa 77 MB Daten pro Stunde, solange er an ist.</li>
-</ul>
-</section>
-<section>
-<h2 lang="en">Forge autopilot</h2><h2 lang="de">Forge-Automatik</h2>
-<p class="warn" lang="en">Against Hypixel's rules. Your account can be banned or wiped. Use at your own risk.</p>
-<p class="warn" lang="de">Bei Hypixel verboten. Dein Account kann gesperrt oder zurückgesetzt werden. Nutzung auf eigenes Risiko.</p>
-<ul lang="en">
-<li>Joins SkyBlock, opens the Forge, claims finished items and fills free slots from your plan.</li>
-<li>Logs out and comes back when the next slot is done.</li>
-<li>Reaches the Forge with /call Fred (Abiphone) or walks a way you recorded once.</li>
-<li>F8 stops it at any time.</li>
-</ul>
-<ul lang="de">
-<li>Betritt SkyBlock, öffnet die Forge, holt Fertiges ab und füllt freie Slots nach deinem Plan.</li>
-<li>Loggt sich aus und kommt wieder, wenn der nächste Slot fertig ist.</li>
-<li>Kommt zur Forge per /call Fred (Abiphone) oder läuft einen Weg, den du einmal aufgenommen hast.</li>
-<li>F8 stoppt jederzeit.</li>
-</ul>
-</section>
-</div>
-
-<div class="zwei">
-<section>
-<h2 lang="en">Install</h2><h2 lang="de">Installieren</h2>
-<ol lang="en">
-<li>Install <a href="https://fabricmc.net/use/installer/" rel="noopener">Fabric Loader</a> for Minecraft 26.1 or 26.2.</li>
-<li>Put <a href="https://modrinth.com/mod/fabric-api" rel="noopener">Fabric API</a> and this mod into your <code>mods</code> folder.</li>
-<li>Start the game, join Hypixel, type <code>/fp</code>.</li>
-</ol>
-<ol lang="de">
-<li><a href="https://fabricmc.net/use/installer/" rel="noopener">Fabric Loader</a> für Minecraft 26.1 oder 26.2 installieren.</li>
-<li><a href="https://modrinth.com/mod/fabric-api" rel="noopener">Fabric API</a> und diese Mod in den Ordner <code>mods</code> legen.</li>
-<li>Spiel starten, auf Hypixel gehen, <code>/fp</code> eingeben.</li>
-</ol>
-</section>
-<section>
-<h2 lang="en">Forge plan and way</h2><h2 lang="de">Forge-Plan und Weg</h2>
-<ol lang="en">
-<li>On the Forge page of the planner: “Copy plan for the mod”.</li>
-<li>In game: <code>/fp</code> → “Paste plan”.</li>
-<li>With an Abiphone: way “Call Fred”. Without: <code>/warp forge</code>, “Record way”, walk to the Forge, look at it, <code>/fp</code> → “Save way”.</li>
-<li>“Ban risk accepted” on, then “Start”.</li>
-</ol>
-<ol lang="de">
-<li>Auf der Forge-Seite des Planers: „Plan für die Mod kopieren“.</li>
-<li>Im Spiel: <code>/fp</code> → „Paste plan“.</li>
-<li>Mit Abiphone: Weg „Call Fred“. Ohne: <code>/warp forge</code>, „Record way“, zur Forge laufen, sie ansehen, <code>/fp</code> → „Save way“.</li>
-<li>„Ban risk accepted“ an, dann „Start“.</li>
-</ol>
-</section>
-</div>
-
-<section>
-<h2 lang="en">Commands</h2><h2 lang="de">Befehle</h2>
-<table>
-<tr><td><code>/fp</code></td><td><span lang="en">Opens the settings</span><span lang="de">Öffnet die Einstellungen</span></td></tr>
-<tr><td><code>/fp flip</code></td><td><span lang="en">AH flipper on / off</span><span lang="de">AH-Flipper an / aus</span></td></tr>
-<tr><td><code>/fp status</code></td><td><span lang="en">Status in chat</span><span lang="de">Status im Chat</span></td></tr>
-<tr><td><code>/fp paste</code></td><td><span lang="en">Loads the plan from the clipboard</span><span lang="de">Lädt den Plan aus der Zwischenablage</span></td></tr>
-<tr><td><code>/fp call</code> · <code>/fp walk</code></td><td><span lang="en">How the autopilot reaches the Forge</span><span lang="de">Wie die Automatik zur Forge kommt</span></td></tr>
-<tr><td><code>/fp record</code></td><td><span lang="en">Records the way (once at the start, once at the Forge)</span><span lang="de">Nimmt den Weg auf (einmal am Start, einmal an der Forge)</span></td></tr>
-<tr><td><code>/fp start</code> · <code>/fp stop</code></td><td><span lang="en">Forge autopilot</span><span lang="de">Forge-Automatik</span></td></tr>
-<tr><td><code>F8</code></td><td><span lang="en">Stops the autopilot</span><span lang="de">Stoppt die Automatik</span></td></tr>
-</table>
-</section>
+<div id="inhalt" hidden></div>
 </main>
+<script>
+(()=>{const $=i=>document.getElementById(i),de=document.documentElement.lang==='de',T=de?{f:'Falsches Passwort',l:'Lädt …',e:'Laden ging nicht'}:{f:'Wrong password',l:'Loading …',e:'Could not load'};
+let bin=null;
+async function auf(pw){
+ bin=bin||new Uint8Array(await (await fetch('mod.bin?54e38430f8',{cache:'no-store'})).arrayBuffer());
+ const salt=bin.slice(0,16),iv=bin.slice(16,28),ct=bin.slice(28);
+ const basis=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},basis,{name:'AES-GCM',length:256},false,['decrypt']);
+ const p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct));
+ if(new TextDecoder().decode(p.slice(0,4))!=='FPM1')throw new Error('format');
+ const n=new DataView(p.buffer,p.byteOffset+4,4).getUint32(0);
+ $('inhalt').innerHTML=new TextDecoder().decode(p.slice(8,8+n));
+ $('dl').href=URL.createObjectURL(new Blob([p.slice(8+n)],{type:'application/java-archive'}));
+ $('tor').hidden=true;$('inhalt').hidden=false;sessionStorage.setItem('fpmod',pw)}
+async function los(pw,still){const m=$('pm');$('pb').disabled=true;if(!still){m.hidden=false;m.textContent=T.l}
+ try{await auf(pw)}catch(x){m.hidden=still;m.textContent=x.name==='OperationError'?T.f:T.e;if(x.name==='OperationError')sessionStorage.removeItem('fpmod')}
+ $('pb').disabled=false}
+$('pf').onsubmit=e=>{e.preventDefault();los($('pw').value)};
+if(de){$('pw').placeholder='Passwort';$('pw').setAttribute('aria-label','Passwort')}
+const s=sessionStorage.getItem('fpmod');if(s)los(s,true);else $('pw').focus()})();
+</script>
 </body>
 </html>
