@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forge Planner Mod</title>
+<script>(()=>{let e={};try{e=JSON.parse(localStorage.getItem("fp3ein"))||{}}catch(x){}const d=document.documentElement;d.lang=e.l==="de"?"de":"en";d.dataset.akz=e.a||"blau";d.dataset.hg=e.h||"schwarz"})()</script>
+<style>
+:root{--glas:linear-gradient(160deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.035) 100%);--line:rgba(255,255,255,.14);--field:rgba(255,255,255,.08);--fg:#f5f5f7;--mut:#a1a1a6;--pink:#ff4fa3;--orange:#ffa24a;
+--zahl:-apple-system,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+[data-akz=blau]{--pink:#3d7bff;--orange:#4fd1ff}[data-akz=gruen]{--pink:#1fbf6b;--orange:#b5e853}[data-akz=gold]{--pink:#f59e0b;--orange:#ffe066}[data-akz=lila]{--pink:#8b5cf6;--orange:#e879f9}
+*{box-sizing:border-box}
+html[lang=en] [lang=de],html[lang=de] [lang=en]{display:none}
+body{margin:0;min-height:100vh;color:var(--fg);font:15px/1.55 -apple-system,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+background:linear-gradient(90deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.06) 22%,rgba(255,255,255,0) 45%,rgba(255,255,255,0) 58%,rgba(255,255,255,.07) 80%,rgba(255,255,255,.17) 100%),#000}
+[data-hg=schwarz] body{background:#000}
+main{max-width:980px;margin:0 auto;padding:22px 18px 48px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:center;gap:16px;padding:18px 20px;min-height:96px;border-radius:18px;border:1px solid rgba(255,110,180,.26);background:linear-gradient(100deg,#24102f 0%,#3c1446 45%,#7a2160 75%,#c4435a 100%)}
+header svg{width:46px;height:46px;flex:none;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+h1{margin:0;font:700 clamp(24px,3.6vw,32px)/1.1 "Bahnschrift SemiBold","Bahnschrift","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.01em}
+header p{margin:4px 0 0;font:600 13px/1.3 var(--zahl);color:rgba(255,255,255,.8)}
+section{border-radius:24px;border:1px solid rgba(255,255,255,.16);background:var(--glas);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 12px 34px rgba(0,0,0,.5);padding:18px 20px;min-width:0}
+h2{margin:0 0 10px;font:600 20px/1.25 var(--zahl);letter-spacing:-.02em}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.zwei{grid-template-columns:1fr}}
+ul,ol{margin:0;padding-left:20px}li{margin:3px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--fg);font:600 15px/1 var(--zahl);text-decoration:none}
+.btn:hover{border-color:rgba(255,255,255,.3)}
+.btn.p{background:linear-gradient(90deg,var(--pink),var(--orange));border-color:transparent;color:#0b1020}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.leise{color:var(--mut);font-size:14px;margin:12px 0 0}
+.warn{color:var(--orange);font:600 14px/1.45 var(--zahl);margin:0 0 10px}
+a{color:var(--orange)}
+table{border-collapse:collapse;width:100%}td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}tr:first-child td{border-top:0}
+td:first-child{white-space:nowrap;padding-right:22px;width:1%}
+code{white-space:nowrap;font:600 14px/1.3 ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:7px;padding:2px 7px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
+<div><h1>Forge Planner Mod</h1><p>v0.2.1 · Minecraft 26.1 – 26.2 · Fabric</p></div>
+</header>
+
+<section>
+<div class="row">
+<a class="btn p" href="forge-planner-0.2.1.jar" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download v0.2.1</span><span lang="de">Herunterladen v0.2.1</span></a>
+<a class="btn" href="./"><span lang="en">Back to the planner</span><span lang="de">Zurück zum Planer</span></a>
+</div>
+<p class="leise"><span lang="en">Needs Fabric Loader and Fabric API.</span><span lang="de">Braucht Fabric Loader und Fabric API.</span></p>
+</section>
+
+<div class="zwei">
+<section>
+<h2>AH flipper</h2>
+<ul lang="en">
+<li>Checks the newest auctions on Hypixel once a minute.</li>
+<li>Cheap Buy-It-Now offers show up in chat: price, profit after AH fees, margin, sales per day.</li>
+<li>Click the line and the auction opens. You buy it yourself.</li>
+<li>Compared with the lowest BIN, the 7-day average and the other fresh offers, so a price drop is not a bargain.</li>
+<li>You set min profit, min margin %, min sales per day and max price.</li>
+<li>Uses about 77 MB of data per hour while it is on.</li>
+</ul>
+<ul lang="de">
+<li>Prüft einmal pro Minute die neuesten Auktionen bei Hypixel.</li>
+<li>Billige Sofortkauf-Angebote kommen in den Chat: Preis, Gewinn nach AH-Gebühren, Marge, Verkäufe pro Tag.</li>
+<li>Ein Klick auf die Zeile öffnet die Auktion. Kaufen tust du selbst.</li>
+<li>Verglichen mit dem niedrigsten Sofortkauf, dem 7-Tage-Schnitt und den anderen frischen Angeboten, damit ein Preissturz kein Schnäppchen ist.</li>
+<li>Einstellbar: Mindestgewinn, Mindestmarge %, Verkäufe pro Tag, Höchstpreis.</li>
+<li>Braucht etwa 77 MB Daten pro Stunde, solange er an ist.</li>
+</ul>
+</section>
+<section>
+<h2 lang="en">Forge autopilot</h2><h2 lang="de">Forge-Automatik</h2>
+<p class="warn" lang="en">Against Hypixel's rules. Your account can be banned or wiped. Use at your own risk.</p>
+<p class="warn" lang="de">Bei Hypixel verboten. Dein Account kann gesperrt oder zurückgesetzt werden. Nutzung auf eigenes Risiko.</p>
+<ul lang="en">
+<li>Joins SkyBlock, opens the Forge, claims finished items and fills free slots from your plan.</li>
+<li>Logs out and comes back when the next slot is done.</li>
+<li>Reaches the Forge with /call Fred (Abiphone) or walks a way you recorded once.</li>
+<li>F8 stops it at any time.</li>
+</ul>
+<ul lang="de">
+<li>Betritt SkyBlock, öffnet die Forge, holt Fertiges ab und füllt freie Slots nach deinem Plan.</li>
+<li>Loggt sich aus und kommt wieder, wenn der nächste Slot fertig ist.</li>
+<li>Kommt zur Forge per /call Fred (Abiphone) oder läuft einen Weg, den du einmal aufgenommen hast.</li>
+<li>F8 stoppt jederzeit.</li>
+</ul>
+</section>
+</div>
+
+<div class="zwei">
+<section>
+<h2 lang="en">Install</h2><h2 lang="de">Installieren</h2>
+<ol lang="en">
+<li>Install <a href="https://fabricmc.net/use/installer/" rel="noopener">Fabric Loader</a> for Minecraft 26.1 or 26.2.</li>
+<li>Put <a href="https://modrinth.com/mod/fabric-api" rel="noopener">Fabric API</a> and this mod into your <code>mods</code> folder.</li>
+<li>Start the game, join Hypixel, type <code>/fp</code>.</li>
+</ol>
+<ol lang="de">
+<li><a href="https://fabricmc.net/use/installer/" rel="noopener">Fabric Loader</a> für Minecraft 26.1 oder 26.2 installieren.</li>
+<li><a href="https://modrinth.com/mod/fabric-api" rel="noopener">Fabric API</a> und diese Mod in den Ordner <code>mods</code> legen.</li>
+<li>Spiel starten, auf Hypixel gehen, <code>/fp</code> eingeben.</li>
+</ol>
+</section>
+<section>
+<h2 lang="en">Forge plan and way</h2><h2 lang="de">Forge-Plan und Weg</h2>
+<ol lang="en">
+<li>On the Forge page of the planner: “Copy plan for the mod”.</li>
+<li>In game: <code>/fp</code> → “Paste plan”.</li>
+<li>With an Abiphone: way “Call Fred”. Without: <code>/warp forge</code>, “Record way”, walk to the Forge, look at it, <code>/fp</code> → “Save way”.</li>
+<li>“Ban risk accepted” on, then “Start”.</li>
+</ol>
+<ol lang="de">
+<li>Auf der Forge-Seite des Planers: „Plan für die Mod kopieren“.</li>
+<li>Im Spiel: <code>/fp</code> → „Paste plan“.</li>
+<li>Mit Abiphone: Weg „Call Fred“. Ohne: <code>/warp forge</code>, „Record way“, zur Forge laufen, sie ansehen, <code>/fp</code> → „Save way“.</li>
+<li>„Ban risk accepted“ an, dann „Start“.</li>
+</ol>
+</section>
+</div>
+
+<section>
+<h2 lang="en">Commands</h2><h2 lang="de">Befehle</h2>
+<table>
+<tr><td><code>/fp</code></td><td><span lang="en">Opens the settings</span><span lang="de">Öffnet die Einstellungen</span></td></tr>
+<tr><td><code>/fp flip</code></td><td><span lang="en">AH flipper on / off</span><span lang="de">AH-Flipper an / aus</span></td></tr>
+<tr><td><code>/fp status</code></td><td><span lang="en">Status in chat</span><span lang="de">Status im Chat</span></td></tr>
+<tr><td><code>/fp paste</code></td><td><span lang="en">Loads the plan from the clipboard</span><span lang="de">Lädt den Plan aus der Zwischenablage</span></td></tr>
+<tr><td><code>/fp call</code> · <code>/fp walk</code></td><td><span lang="en">How the autopilot reaches the Forge</span><span lang="de">Wie die Automatik zur Forge kommt</span></td></tr>
+<tr><td><code>/fp record</code></td><td><span lang="en">Records the way (once at the start, once at the Forge)</span><span lang="de">Nimmt den Weg auf (einmal am Start, einmal an der Forge)</span></td></tr>
+<tr><td><code>/fp start</code> · <code>/fp stop</code></td><td><span lang="en">Forge autopilot</span><span lang="de">Forge-Automatik</span></td></tr>
+<tr><td><code>F8</code></td><td><span lang="en">Stops the autopilot</span><span lang="de">Stoppt die Automatik</span></td></tr>
+</table>
+</section>
+</main>
+</body>
+</html>
