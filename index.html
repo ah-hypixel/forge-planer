@@ -609,7 +609,7 @@ const ic=id=>{const n=ICN.get(id.startsWith('ENCHANTMENT_')?'ENCHANTMENT':id);re
 // Preis gegen den 7-Tage-Schnitt (Karl 03.12.2026): id Item-ID oder Pet 'TYP|SELTENHEIT|0' (Level 1-10) / '|1' (Höchstlevel), p Preis jetzt.
 // Verglichen wird, was der Sammler mitschreibt: Bazaar günstigstes Verkaufsangebot, Auktionshaus niedrigster Sofortkauf. Erst ab einem vollen Tag Daten
 let SN={d:0,s:{}};
-async function loadSn(){try{const j=await getJ(DATEN+'schnitt.json?'+Math.floor(Date.now()/36e5));if(j&&j.s){SN=j;render()}}catch(e){}}
+async function loadSn(){try{const j=await getJ(DATEN+'schnitt.json?'+Math.floor(Date.now()/3e5));if(j&&j.s){SN=j;render()}}catch(e){}}
 const ueb=(id,p)=>{const a=SN.s[id],d=Math.floor(SN.d);if(!(a>0&&p>0&&d>=1))return'';const x=Math.round((p/a-1)*100);return'<small class="ue'+(x>=10?' hoch':'')+'">'+(x?nf(Math.abs(x))+' % '+(x>0?'über ':'unter ')+d+'-Tage-Ø':'im '+d+'-Tage-Ø')+'</small>'};
 const ueI=id=>ueb(id,BM.get(id)?BM.get(id).v:CO.a[id]),ueF=k=>{const id=k&&I[k].id;return id&&id!=='=1'?ueb(id,BM.get(id)?BM.get(id).v:AH.p[id]):''};
 async function holDaten(neu){if(!EJ||neu||Date.now()-EJ.z>3e5){const j=await getJ(DATEN+'ah.json?'+(neu?Date.now():Math.floor(Date.now()/3e5)));if(!j||!j.p||!j.pt)throw new Error('Daten unvollständig');j.z=Date.now();EJ=j}return EJ}
@@ -3199,7 +3199,7 @@ $('ym').onchange=()=>{ywahl=$('ym').value;if(EL)$('ys').value=EL.m.name===ywahl?
 function standZeigen(){const S0={"k":1796299498208,"s":1796292780936,"y":1796293667611},n=Date.now(),vor=t=>{if(!(t>0))return'–';const m=(n-t)/6e4;return m<1?'gerade':m<60?'vor '+Math.floor(m)+' Min':m<1440?'vor '+Math.floor(m/60)+' Std':new Date(t).toLocaleDateString(LOC,{day:'2-digit',month:'2-digit'})},ah=Math.max(CO.t||0,PP.t||0,AH.t||0),h=Math.max(CO.h||0,PP.h||0,EJ&&EJ.h||0);
  const dat=t=>t>0?'Stand '+new Date(t).toLocaleDateString(LOC,{day:'2-digit',month:'2-digit'}):'–',zl=([a,b,c])=>'<dt>'+a+'</dt><dd'+(c?' class="'+c+'"':'')+'>'+b+'</dd>';
  // oben: was der Knopf neu holt; unten: Tabellen, die selten neu kommen (Kat und Fusion mit einem Bau der Seite, Mayor nach jeder Amtszeit)
- $('dstand').innerHTML=[['Bazaar',vor(BZ.t),!(n-BZ.t<9e5)&&'alt'],['Auktionshaus',vor(ah),!(n-ah<18e5)&&'alt'],['Verkäufe/Tag',h>=1?vh(h)+' Std Daten':h>0?'sammelt ('+Math.round(h*60)+' Min)':'–',!(h>=1)&&'alt'],['7-Tage-Schnitt',SN.d>=7?'7 Tage Daten':SN.d>=1?Math.floor(SN.d)+(SN.d<2?' Tag':' Tage')+' Daten':SN.d>0?'sammelt ('+(SN.d*24<1?Math.max(1,Math.round(SN.d*1440))+' Min':Math.floor(SN.d*24)+' Std')+')':'–',!(SN.d>=1)&&'alt']].map(zl).join('')+'<div class="tr"></div>'+[['Kat (Wiki)',dat(S0.k),'fest'],['Fusion',dat(S0.s),'fest'],['Mayor-Verlauf',dat(MYT||S0.y),'fest']].map(zl).join('')}
+ $('dstand').innerHTML=[['Bazaar',vor(BZ.t),!(n-BZ.t<9e5)&&'alt'],['Auktionshaus',vor(ah),!(n-ah<18e5)&&'alt'],['Verkäufe/Tag',h>=1?vh(h)+' Std Daten':h>0?'sammelt ('+Math.round(h*60)+' Min)':'–',!(h>=1)&&'alt'],['7-Tage-Schnitt',SN.d>=7?'7 Tage Daten':SN.d>=1?Math.floor(SN.d)+(SN.d<2?' Tag':' Tage')+' Daten':SN.d*24>=1?vh(Math.round(SN.d*240)/10)+' Std Daten':SN.d>0?'sammelt ('+Math.max(1,Math.round(SN.d*1440))+' Min)':'–',!(SN.d*24>=1)&&'alt']].map(zl).join('')+'<div class="tr"></div>'+[['Kat (Wiki)',dat(S0.k),'fest'],['Fusion',dat(S0.s),'fest'],['Mayor-Verlauf',dat(MYT||S0.y),'fest']].map(zl).join('')}
 // Der Worker startet den Sammler auf GitHub für alle (höchstens ein Lauf auf einmal); offene Seiten übernehmen neue Daten von selbst
 // Icon als Seitenhintergrund (Karl 03.12.2026, Entwurf A); das Bild steckt schon im Kopf, darum nicht doppelt im CSS
 {const g=document.querySelector('header .logo');if(g)document.body.style.setProperty('--logo','url("'+g.src+'")')}
@@ -3229,7 +3229,7 @@ const frisch=()=>{if('ckp'.includes(modus)&&Date.now()-(CO.z||0)>3e5)loadCo();if
 // Mod: Code aus den Forge-Starts in der Reihenfolge der Slot-Ansicht, Namen und Kategorien wie im Forge-Menü im Spiel
 const modcode=()=>{const kat={},q=[];MCD.w.forEach(([c,l])=>l.forEach(([,k])=>kat[k]=c));PLANR.r.sl.flatMap(s=>s.segs).sort((a,b)=>a.s-b.s).forEach(z=>{const n=MCD.n[z.g].replace(/§./g,'').replace(/’/g,"'").replace(/[^\w'\-. ]/g,'').trim(),p=q[q.length-1];p&&p[1]===n?p[2]++:q.push([kat[z.g],n,1])});return'FP1:'+btoa(JSON.stringify({s:PLANR.S,q}))};
 if($('mcopy')){$('mdl').onclick=()=>{location.href=(location.protocol==='file:'?'https://ah-hypixel.github.io/forge-planer/':'')+'forge-planner-0.1.0.jar'};$('mcopy').onclick=async()=>{const b=$('mcopy');try{await navigator.clipboard.writeText(modcode());b.textContent='Kopiert'}catch(e){b.textContent='Kopieren ging nicht'}setTimeout(()=>b.textContent='Plan für die Mod kopieren',1800)}}
-loadMay();loadSn();setInterval(loadSn,36e5);
+loadMay();loadSn();setInterval(loadSn,3e5);
 // ---------- Accounts ----------
 // Daten aus den Mods (werkzeuge/forge-planer/konto.py gibt sie hinter dem # der Adresse mit). Von Hand: Name -> UUID über playerdb.co, Kopf von mc-heads.net
 const accSave=()=>put('fp3acc',{l:ACC.l,a:ACC.a,x:ACC.x});
