@@ -69,7 +69,7 @@ jobs:
       - name: Seite zusammenstellen
         run: |
           mkdir -p seite/daten && cp index.html icons.webp forge-planner-*.jar seite/ && cp ah.json seite/daten/
-          for f in mayor.json schnitt.json; do if [ -f $f ]; then cp $f seite/daten/; fi; done
+          for f in mayor.json schnitt.json zweit.json; do if [ -f $f ]; then cp $f seite/daten/; fi; done
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

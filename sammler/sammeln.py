@@ -196,7 +196,7 @@ def main():
     seiten = [j0] + list(ThreadPoolExecutor(8).map(hol, range(1, j0['totalPages'])))
     fehlt = sum(1 for x in seiten if x is None)
     jetzt = j0['lastUpdated']
-    lb, akt, kaputt = {}, {}, 0
+    lb, lb2, akt, kaputt = {}, {}, {}, 0
     for j in seiten:
         for a in (j or {}).get('auctions', []):
             if not a.get('bin') or a.get('claimed') or a['end'] < jetzt:
@@ -212,7 +212,11 @@ def main():
                 continue
             p = a['starting_bid'] / anzahl(d)
             if not (lb.get(k, 1e300) <= p):
+                if k in lb:
+                    lb2[k] = lb[k]
                 lb[k] = p
+            elif not (lb2.get(k, 1e300) <= p):
+                lb2[k] = p
             akt[a['uuid'][:16]] = [k, a['end']]
     print('Seiten', len(seiten), 'fehlen', fehlt, 'Angebote', len(akt), 'Items', len(lb), 'unlesbar', kaputt, '%.1f s' % (time.time() - t0))
 
@@ -263,6 +267,16 @@ def main():
         else:
             aus['v'][k] = n
     json.dump(aus, open(AUS, 'w', encoding='utf-8'), separators=(',', ':'))
+    # Zweitniedrigster Sofortkauf, für den AH-Flipper der Mod (Karl 03.12.2026): steckt ein neues billiges Angebot schon
+    # in diesem Abbild, ist es selbst der niedrigste Preis; verglichen wird dann mit dem nächsten.
+    zw = {'t': jetzt, 'p': {}, 'pt': {}}
+    for k, p in lb2.items():
+        if k.startswith('PET:'):
+            t, b = k[4:].rsplit('|', 1)
+            zw['pt'].setdefault(t, [0, 0])[0 if b == 'lo' else 1] = round(p)
+        else:
+            zw['p'][k] = round(p, 1) if p < 100 else round(p)
+    json.dump(zw, open(os.path.join(os.path.dirname(AUS) or '.', 'zweit.json'), 'w', encoding='utf-8'), separators=(',', ':'))
     print('ah.json', os.path.getsize(AUS), 'Bytes, Verkaufsdaten über', aus['h'], 'Std;', len(echt), 'Items aus echten Käufen,', round(sum(x[1] for x in st.get('e', [])) / 6e4), 'Min Stichproben')
 
 
