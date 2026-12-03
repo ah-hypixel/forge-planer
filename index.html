@@ -3136,7 +3136,7 @@ const plev=(t,r,e)=>{let l=1,s=0;const o=OFF[r]??20;while(l<100&&e>=(s+=XPL[o+l-
 const loadPets=()=>loadCo();
 function pets(){
  const f=opt(),sk=$('pk').value,xs=num('px',1,1e12),l=[];
- for(const k in PP.p){const[t,r]=k.split('|'),[lo,hi,vl,v]=PP.p[k],n=pname(t);if(!(lo>0&&hi>0)||sk&&PSK[t][0]!==sk||f.such&&!n.toLowerCase().includes(f.such))continue;
+ for(const k in PP.p){const[t,r]=k.split('|'),[lo,hi,vl,v]=PP.p[k],n=pname(t);if(r!=='LEGENDARY'&&r!=='MYTHIC'||!(lo>0&&hi>0)||sk&&PSK[t][0]!==sk||f.such&&!n.toLowerCase().includes(f.such))continue;
   const s=ahTax(hi),g=hi-s-lo,xp=pxp(t,r);/* alle Pets mit beiden Preisen zeigen, auch ohne Gewinn (Karl 03.12.2026) */l.push({id:k,t,r,n,lo,hi,s,g,xp,v,vl,cx:g/xp,d:xp/xs})}
  const nm=x=>x.n+' '+STUFE[x.r];
  male(['Pet','Skill','Kauf Lvl 1–10','Verkauf Lvl max','Gewinn','XP','Coins je XP','Dauer','Verkäufe/<wbr>Tag'],auf(0,$('po').value)(l),x=>[nm(x)+eigen(x.t,x.r),gross(PSK[x.t][0]),nf(x.lo),nf(x.hi),nf(x.g),nf(x.xp),[x.cx.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}),'gr'],[fmt(x.d),'ze'],vh(x.v)],'Kein Pet gefunden',
