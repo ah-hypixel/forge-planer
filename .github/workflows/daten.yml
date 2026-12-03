@@ -30,22 +30,40 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Kommt der alte Stand nicht an, wird der Zweig diesmal nicht überschrieben (sonst wären Verkaufszählung und
+      # Mayor-Preise weg). Nur wenn es den Zweig noch gar nicht gibt, fängt er neu an.
       - name: Stand vom letzten Lauf
+        id: st
         run: |
-          if git fetch -q --depth 1 origin daten; then git show FETCH_HEAD:stand.json.gz > stand.json.gz; fi
+          if git fetch -q --depth 1 origin daten; then
+            git show FETCH_HEAD:stand.json.gz > stand.json.gz
+            git show FETCH_HEAD:mayor_stand.json > mayor_stand.json 2>/dev/null || rm -f mayor_stand.json
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            r=0; git ls-remote --exit-code --heads origin daten > /dev/null || r=$?
+            if [ "$r" = 2 ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::warning::Stand nicht geholt, Zweig daten bleibt diesmal unverändert"; fi
+          fi
 
       - name: Auktionshaus sammeln
         run: python3 sammler/sammeln.py stand.json.gz ah.json
 
+      # Eigene Preise für die Mayor-Tabelle mitschreiben, nach jeder Amtszeit neu rechnen (Karl 03.12.2026)
+      - name: Mayor-Verlauf
+        continue-on-error: true
+        run: python3 sammler/mayor.py mayor_stand.json ah.json mayor.json
+
       - name: Stand sichern
+        if: steps.st.outputs.ok == '1'
         run: |
-          mkdir -p /tmp/d && cp stand.json.gz ah.json /tmp/d/ && cd /tmp/d
-          git init -q -b daten && git add stand.json.gz ah.json
+          mkdir -p /tmp/d && cp stand.json.gz ah.json /tmp/d/ && if [ -f mayor_stand.json ]; then cp mayor_stand.json /tmp/d/; fi && cd /tmp/d
+          git init -q -b daten && git add .
           git -c user.name=ah-hypixel -c user.email=364388654+ah-hypixel@users.noreply.github.com commit -qm "Stand"
           git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" daten
 
       - name: Seite zusammenstellen
-        run: mkdir -p seite/daten && cp index.html seite/ && cp ah.json seite/daten/
+        run: |
+          mkdir -p seite/daten && cp index.html seite/ && cp ah.json seite/daten/
+          if [ -f mayor.json ]; then cp mayor.json seite/daten/; fi
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
