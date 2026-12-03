@@ -1,6 +1,8 @@
 name: Daten
 
-# Alle 15 Minuten das Auktionshaus bei Hypixel sammeln und die Seite mit frischen Daten veröffentlichen.
+# Das Auktionshaus bei Hypixel sammeln und die Seite mit frischen Daten veröffentlichen.
+# Gestartet vom Worker (worker/worker.js: alle 5 Minuten und über "Aktualisieren" auf der Seite);
+# der eigene Zeitplan hier bleibt als Rückfall, falls der Worker ausfällt.
 # Der Stand für die Verkaufszählung liegt im Zweig "daten" (wird jedes Mal ersetzt, wächst nicht).
 on:
   schedule:
