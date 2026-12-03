@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.d.outputs.page_url }}
+      url: ${{ steps.d.outputs.page_url || steps.d2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -51,5 +51,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: seite
+      # GitHub findet das eben hochgeladene Paket manchmal noch nicht ("No artifacts named github-pages"): dann 20 s warten, nochmal
       - id: d
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Kurz warten
+        if: steps.d.outcome == 'failure'
+        run: sleep 20
+      - id: d2
+        if: steps.d.outcome == 'failure'
         uses: actions/deploy-pages@v5
