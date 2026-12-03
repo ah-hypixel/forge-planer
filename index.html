@@ -3183,6 +3183,10 @@ function standZeigen(){const S0={"k":1796299498208,"s":1796292780936,"y":1796293
 // Der Worker startet den Sammler auf GitHub für alle (höchstens ein Lauf auf einmal); offene Seiten übernehmen neue Daten von selbst
 // Icon als Seitenhintergrund (Karl 03.12.2026, Entwurf A); das Bild steckt schon im Kopf, darum nicht doppelt im CSS
 {const g=document.querySelector('header .logo');if(g)document.body.style.setProperty('--logo','url("'+g.src+'")')}
+// Eingaben merken (Karl 03.12.2026): was hier nicht schon anderswo gespeichert wird
+{const F=get('fp3feld',{}),sp=()=>put('fp3feld',F);['tg','qt','qf','tx','bm','sm','yr'].forEach(i=>{const e=$(i);if(!e)return;
+ if(F[i]!=null&&(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===F[i])))e.value=F[i];
+ ['input','change'].forEach(n=>e.addEventListener(n,()=>{F[i]=e.value;sp()}))})}
 // Einstellungen (Karl 03.12.2026): Sprache lädt die Seite neu, Akzentfarbe und Hintergrund gelten sofort
 function einMarke(){[['esp',SPR],['eak',EIN.a||'pink'],['ehg',EIN.h||'bild']].forEach(([i,w])=>$(i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w)))}
 const einSave=()=>{try{localStorage.setItem('fp3ein',JSON.stringify(EIN))}catch(e){}};
