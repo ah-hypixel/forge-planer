@@ -17,7 +17,7 @@ STAND, AHD, AUS = sys.argv[1:4]
 JETZT = float(os.environ.get('JETZT') or time.time())
 U = dt.datetime.fromtimestamp(JETZT, dt.timezone.utc)
 HEUTE, STD = U.date().isoformat(), str(U.hour)
-MIN = 12   # so viele Stundenwerte braucht ein Item, vorher gibt es keinen Schnitt
+MIN = 6    # so viele Stundenwerte braucht ein Item, vorher gibt es keinen Schnitt (Karl 04.12.2026 nachts: jetzt schon zeigen, vorher 12)
 sig = lambda x: float(f'{x:.4g}') if x < 1e4 else int(float(f'{x:.4g}'))
 
 if os.path.exists(STAND):   # unlesbar: lieber abbrechen (der alte Stand bleibt liegen) als still neu anfangen
