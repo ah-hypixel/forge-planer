@@ -8,7 +8,7 @@ STAND, AHD, AUS = sys.argv[1:4]
 JETZT = float(os.environ.get('JETZT') or time.time())
 U = dt.datetime.fromtimestamp(JETZT, dt.timezone.utc)
 HEUTE, STD = U.date().isoformat(), str(U.hour)
-MIN = 12
+MIN = 6
 sig = lambda x: float(f'{x:.4g}') if x < 1e4 else int(float(f'{x:.4g}'))
 
 if os.path.exists(STAND):
