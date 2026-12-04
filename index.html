@@ -187,7 +187,7 @@ body:not(.bar) #bar{opacity:0;pointer-events:none;transition:opacity .25s .25s}
 
 <div class="panel row" id="wahl">
 <div class="f wide">Item<button type="button" id="tgb" aria-haspopup="dialog"></button><select id="tg" hidden></select></div>
-<label class="f">Menge<input id="qt" type="number" min="1" max="100" value="1"></label>
+<label class="f">Menge<input id="qt" type="number" min="1" max="1000" value="1"></label>
 <label class="f">Slots<input id="sl" type="number" min="1" max="7" value="7"></label>
 <label class="f">Quick Forge %<input id="qf" type="number" min="0" max="50" value="30"></label>
 </div>
@@ -437,11 +437,11 @@ function sim(S,f,T){
  const nxt=t=>{let n=Infinity;for(const id in fin){const a=fin[id],c=cnt(id,t);if(c<a.length&&a[c]<n)n=a[c]}return n};
  const ok=(x,t)=>{if(st[x.id]>=x.n)return false;const k=st[x.id];for(const p in x.req){const[q,o]=x.req[p];if(cnt(p,t)<o+(k+1)*q)return false}return true};
  let g=0;
- while(T.some(x=>st[x.id]<x.n)&&g++<400000){
+ while(T.some(x=>st[x.id]<x.n)&&g++<4000000){
   sl.sort((a,b)=>a.free-b.free);const s=sl[0],t=s.free,x=T.find(y=>ok(y,t));
   if(!x){const n=nxt(t);if(n===Infinity)break;s.free=n;continue}
   const d=x.h*f;s.segs.push({g:x.id,s:t,e:t+d});const a=fin[x.id];let p=a.length;while(p&&a[p-1]>t+d)p--;a.splice(p,0,t+d);st[x.id]++;s.free=t+d}
- return{sl,end:Math.max(0,...sl.flatMap(s=>s.segs.map(z=>z.e)))}}
+ let end=0;for(const s of sl)for(const z of s.segs)if(z.e>end)end=z.e;return{sl,end}}
 function plan(tg,q,S,f,own){
  const a={cnt:{},leaf:{},used:{}};ex(tg,q,a,{...own});
  const ids=Object.keys(a.cnt).filter(k=>I[k].f),req={},tail={},run={},T=[];
@@ -454,7 +454,7 @@ function plan(tg,q,S,f,own){
 const FEST={RD:1,RT:2,RM:3,GP:4,MP:5,DM:6,GM:7};
 function render(){
  U={};status();
- const tg=$('tg').value,q=num('qt',1,100),S=num('sl',1,7),f=1-num('qf',0,50)/100;
+ const tg=$('tg').value,q=num('qt',1,1000),S=num('sl',1,7),f=1-num('qf',0,50)/100;
  const a0={cnt:{},leaf:{},used:{}};ex(tg,q,a0,{});
  const{a,ids,r}=plan(tg,q,S,f,own);
  const work=ids.reduce((s,i)=>s+a.cnt[i]*hh(i),0),starts=ids.reduce((s,i)=>s+a.cnt[i],0);
@@ -3220,7 +3220,7 @@ setInterval(()=>{if(!warte&&document.visibilityState==='visible')neueDaten()},6e
 setInterval(standZeigen,3e4);
 const frisch=()=>{if('ckp'.includes(modus)&&Date.now()-(CO.z||0)>3e5)loadCo();if(modus==='y'&&(!EL||Date.now()-EL.t>6e5))loadEl()};
 // Mod: Code aus den Forge-Starts in der Reihenfolge der Slot-Ansicht, Namen und Kategorien wie im Forge-Menü im Spiel
-const modcode=()=>{const kat={},q=[],m={};MCD.w.forEach(([c,l])=>l.forEach(([,k])=>kat[k]=c));PLANR.r.sl.flatMap(s=>s.segs).sort((a,b)=>a.s-b.s).forEach(z=>{const n=MCD.n[z.g].replace(/§./g,'').replace(/’/g,"'").replace(/[^\w'\-. ]/g,'').trim(),p=q[q.length-1];p&&p[1]===n?p[2]++:q.push([kat[z.g],n,1]);if(!m[n])m[n]=Object.entries(I[z.g].r||{}).filter(([k])=>I[k]&&I[k].id&&!I[k].f&&I[k].id!=='=1'&&BZ.p&&BZ.p[I[k].id]).map(([k,v])=>[I[k].id,I[k].n,v])});return'FP1:'+btoa(unescape(encodeURIComponent(JSON.stringify({s:PLANR.S,q,m}))))};
+const modcode=()=>{const kat={},q=[],m={},d={};MCD.w.forEach(([c,l])=>l.forEach(([,k])=>kat[k]=c));PLANR.r.sl.flatMap(s=>s.segs).sort((a,b)=>a.s-b.s).forEach(z=>{const n=MCD.n[z.g].replace(/§./g,'').replace(/’/g,"'").replace(/[^\w'\-. ]/g,'').trim(),p=q[q.length-1];p&&p[1]===n?p[2]++:q.push([kat[z.g],n,1]);if(!(n in d))d[n]=Math.round((z.e-z.s)*1000)/1000;if(!(n in d))d[n]=Math.round((z.e-z.s)*1000)/1000;if(!(n in d))d[n]=Math.round((z.e-z.s)*1000)/1000;if(!m[n])m[n]=Object.entries(I[z.g].r||{}).filter(([k])=>I[k]&&I[k].id&&!I[k].f&&I[k].id!=='=1'&&BZ.p&&BZ.p[I[k].id]).map(([k,v])=>[I[k].id,I[k].n,v])});return'FP1:'+btoa(unescape(encodeURIComponent(JSON.stringify({s:PLANR.S,q,m,d}))))};
 if($('mcopy')){$('mcopy').onclick=async()=>{const b=$('mcopy');try{await navigator.clipboard.writeText(modcode());b.textContent='Kopiert'}catch(e){b.textContent='Kopieren ging nicht'}setTimeout(()=>b.textContent='Plan für Moench Flipper kopieren',1800)}}
 loadMay();loadSn();setInterval(loadSn,3e5);
 // ---------- Accounts ----------
