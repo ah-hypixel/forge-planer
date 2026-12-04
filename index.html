@@ -603,7 +603,7 @@ const ic=id=>{const n=ICN.get(id.startsWith('ENCHANTMENT_')?'ENCHANTMENT':id);re
 // Verglichen wird, was der Sammler mitschreibt: Bazaar günstigstes Verkaufsangebot, Auktionshaus niedrigster Sofortkauf. Erst ab einem vollen Tag Daten
 let SN={d:0,s:{}};
 async function loadSn(){try{const j=await getJ(DATEN+'schnitt.json?'+Math.floor(Date.now()/3e5));if(j&&j.s){SN=j;render()}}catch(e){}}
-const ueb=(id,p)=>{const a=SN.s[id],d=Math.floor(SN.d);if(!(a>0&&p>0&&d>=1))return'';const x=Math.round((p/a-1)*100);return'<small class="ue'+(x>=10?' hoch':'')+'">'+(x?nf(Math.abs(x))+' % '+(x>0?'über ':'unter ')+d+'-Tage-Ø':'im '+d+'-Tage-Ø')+'</small>'};
+const ueb=(id,p)=>{const a=SN.s[id];if(!(a>0&&p>0&&SN.d>0))return'';const w=SN.d>=1?Math.floor(SN.d)+'-Tage-Ø':Math.max(1,Math.round(SN.d*24))+'-Std-Ø';const x=Math.round((p/a-1)*100);return'<small class="ue'+(x>=10?' hoch':'')+'">'+(x?nf(Math.abs(x))+' % '+(x>0?'über ':'unter ')+w:'im '+w)+'</small>'};
 const ueI=id=>ueb(id,BM.get(id)?BM.get(id).v:CO.a[id]),ueF=k=>{const id=k&&I[k].id;return id&&id!=='=1'?ueb(id,BM.get(id)?BM.get(id).v:AH.p[id]):''};
 async function holDaten(neu){if(!EJ||neu||Date.now()-EJ.z>3e5){const j=await getJ(DATEN+'ah.json?'+(neu?Date.now():Math.floor(Date.now()/3e5)));if(!j||!j.p||!j.pt)throw new Error('Daten unvollständig');j.z=Date.now();EJ=j}return EJ}
 `ABSOLUTE_ENDER_PEARL|ENCHANTED_ENDER_PEARL*80|Ender Pearl VII
@@ -3361,7 +3361,7 @@ const MU=[
  [/^sofort bis (.+)$/,(m,a)=>'from start to '+ze(a)],
  [/^nach (.+)$/,(m,a)=>'after '+ze(a)],
  [/^([\d.,]+) am Tag$/,'$1 per day'],
- [/^([\d.,]+) % über (\d)-Tage-Ø$/,'$1% above $2-day avg'],[/^([\d.,]+) % unter (\d)-Tage-Ø$/,'$1% below $2-day avg'],[/^im (\d)-Tage-Ø$/,'at $1-day avg'],
+ [/^([\d.,]+) % über (\d)-Tage-Ø$/,'$1% above $2-day avg'],[/^([\d.,]+) % unter (\d)-Tage-Ø$/,'$1% below $2-day avg'],[/^im (\d)-Tage-Ø$/,'at $1-day avg'],[/^([\d.,]+) % über (\d+)-Std-Ø$/,'$1% above $2 h avg'],[/^([\d.,]+) % unter (\d+)-Std-Ø$/,'$1% below $2 h avg'],[/^im (\d+)-Std-Ø$/,'at $1 h avg'],
  [/^sammelt \((\d+) Std\)$/,'collecting ($1 h)'],[/^1 Tag Daten$/,'1 day of data'],[/^(\d) Tage Daten$/,'$1 days of data'],
  [/^(\d+) von (\d+)$/,'$1 of $2'],[/^(.+) \(Buch\)$/,'$1 (Book)'],
  [/^Mehr anzeigen \((.+)\)$/,'Show more ($1)'],
