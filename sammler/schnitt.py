@@ -1,6 +1,6 @@
 """7-Tage-Schnitt je Item mitschreiben und daten/schnitt.json für die Seite schreiben ("7 % über dem 7-Tage-Schnitt").
 
-Jeder Lauf schreibt höchstens einmal pro Stunde die aktuellen Preise mit: Bazaar das günstigste Verkaufsangebot,
+Jeder Lauf schreibt höchstens einmal pro Stunde die aktuellen Preise mit: Bazaar das günstigste Verkaufsangebot (und unter ID|b die höchste Buy order),
 Auktionshaus und Pets den niedrigsten Sofortkauf aus ah.json. Ein abgeschlossener Tag wird zum Median je Item (ein
 einzelnes Mondpreis-Angebot verzieht ihn so nicht). Der Schnitt ist das Mittel aus den letzten 7 Tagen und heute,
 gewichtet nach der Zahl der Stunden.
@@ -56,6 +56,7 @@ if STD not in H['h']:
             P[k + '|0'], P[k + '|1'] = x[0], x[1]
         for k, x in bz.items():
             P[k] = x['buy_summary'][0]['pricePerUnit'] if x.get('buy_summary') else 0
+            P[k + '|b'] = x['sell_summary'][0]['pricePerUnit'] if x.get('sell_summary') else 0   # höchste Buy order (Karl 04.12.2026)
         da = set(I)
         I.extend(k for k in P if k not in da)
         H['h'][STD] = [sig(P[k]) if P.get(k) else 0 for k in I]
