@@ -3156,7 +3156,7 @@ function pets(){
  for(const k in PP.p){const[t,r]=k.split('|'),[lo,hi,vl,v]=PP.p[k],n=pname(t);if(r!=='LEGENDARY'&&r!=='MYTHIC'||!(lo>0&&hi>0)||sk&&PSK[t][0]!==sk||f.such&&!n.toLowerCase().includes(f.such))continue;
   const s=ahTax(hi),g=hi-s-lo,xp=pxp(t,r);/* alle Pets mit beiden Preisen zeigen, auch ohne Gewinn (Karl 03.12.2026) */l.push({id:k,t,r,n,lo,hi,s,g,xp,v,vl,cx:g/xp,d:xp/xs})}
  const nm=x=>ic('PET_'+x.t)+x.n+' '+STUFE[x.r];
- male(['Pet','Skill','Kauf Lvl 1–10','Verkauf Lvl max','Gewinn','XP','Coins je XP','Dauer','Verkäufe/<wbr>Tag'],auf(0,$('po').value)(l),x=>[nm(x)+eigen(x.t,x.r),gross(PSK[x.t][0]),nf(x.lo)+ueb(x.id+'|0',x.lo),nf(x.hi)+ueb(x.id+'|1',x.hi),nf(x.g),nf(x.xp),[x.cx.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2}),'gr'],[fmt(x.d),'ze'],vd(x.v,PP.h)],'Kein Pet gefunden',
+ male(['Pet','Skill','Kauf Lvl 1–10','Verkauf Lvl max','Gewinn','XP','Coins je XP','Dauer','Verkäufe/<wbr>Tag Lvl max'],auf(0,$('po').value)(l),x=>[nm(x)+eigen(x.t,x.r),gross(PSK[x.t][0]),nf(x.lo)+ueb(x.id+'|0',x.lo),nf(x.hi)+ueb(x.id+'|1',x.hi),nf(x.g),nf(x.xp),[x.cx.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2}),'gr'],[fmt(x.d),'ze'],vd(x.v,PP.h)],'Kein Pet gefunden',
   w=>({n:nm(w),s:gross(PSK[w.t][0])+', Lvl '+pmax(w.t),k:[['Coins je XP',w.cx.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2}),w.g>=0?'pos':'neg'],['Kauf Lvl 1–10',nf(w.lo)],['Verkauf Lvl '+pmax(w.t),nf(w.hi)],['Gewinn nach Steuern',nf(w.g)],['XP',nf(w.xp)],['Gewinn je Std',nf(w.g/w.d)],['Dauer',fmt(w.d)]]}))}
 
 // Kat: ein Platz, darum zählt der Gewinn je Tag
@@ -3339,7 +3339,7 @@ const EN={
 'Preise bei diesem Mayor':'Prices under this mayor',
 'Gewinn nach Steuern':'Profit after taxes','Kauforder':'Buy order','Verkaufsangebot':'Sell offer','Verkaufs­angebot':'Sell offer',
 'Einsatz':'Investment','Dauer':'Time','Marge':'Margin','Gewinn je Stück':'Profit per item','Gehandelt/Std':'Traded/h',
-'Gehandelt/':'Traded/','Std':'h','Gewinn':'Profit','Gewinn/':'Profit/','Tag':'day','Verkäufe/':'Sales/','Material je Stück':'Material per item',
+'Gehandelt/':'Traded/','Std':'h','Gewinn':'Profit','Gewinn/':'Profit/','Tag':'day','Verkäufe/':'Sales/','Tag Lvl max':'day Lvl max','Material je Stück':'Material per item',
 'Verkauf je Stück':'Sell per item','Verkauf':'Sell','Kauf':'Buy','Kaufen':'Buy','Fusionen':'Fusions','Gewinn je Std':'Profit per h',
 'Gewinn je Tag':'Profit per day','Gewinn/Tag':'Profit/day','Verkäufe je Tag':'Sales per day','Verkäufe':'Sales',
 'Kat und Material':'Kat and materials','Pet':'Pet','Skill':'Skill','Verkauf Lvl max':'Sell Lvl max','XP':'XP',
