@@ -44,6 +44,7 @@ if STD not in H['h']:
             P[k + '|0'], P[k + '|1'] = x[0], x[1]
         for k, x in bz.items():
             P[k] = x['buy_summary'][0]['pricePerUnit'] if x.get('buy_summary') else 0
+            P[k + '|b'] = x['sell_summary'][0]['pricePerUnit'] if x.get('sell_summary') else 0
         da = set(I)
         I.extend(k for k in P if k not in da)
         H['h'][STD] = [sig(P[k]) if P.get(k) else 0 for k in I]
