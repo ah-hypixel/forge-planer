@@ -3550,7 +3550,8 @@ function slPasse(l,zwei){if(!l||!l.clientHeight)return;l.classList.remove('eng')
 // Quelle: Moench Flipper im Spiel (liest "Your Bazaar Orders" + Bazaar-Chat, auch Bazaar Utils) unter http://127.0.0.1:4726x/bz – nur auf diesem PC.
 // Status je Order aus den öffentlichen Hypixel-Bazaar-Daten (ohne Schlüssel): beste Buy Order = sell_summary[0], bestes Sell Offer = buy_summary[0].
 // T = deine Order ist allein die beste, M = beste, aber eine andere Order hat denselben Preis, O = überboten/unterboten (outdated).
-(()=>{if(!MODOK)return;const PO=[47263,47264,47265],BZO={d:null,p:null,f:null,s:null,st:0,an:false,tm:0,ts:0};
+// Immer sichtbar, auch ohne Mod-Passwort (cquwbie 05.12.2026); die Mod wird nur abgefragt, solange das Fenster offen ist.
+(()=>{const PO=[47263,47264,47265],BZO={d:null,p:null,f:null,s:null,st:0,an:false,tm:0,ts:0};
  const k=s=>String(s||'').replace(/§./g,'').replace(/’/g,"'").replace(/[^\p{L}\p{N}'\-. ]/gu,'').replace(/\s+/g,' ').trim().toLowerCase();
  // Name → Bazaar-ID: Namen der Seite plus alle Items aus den aufgenommenen Bazaar-Menüs
  let NK=null;const idVon=n=>{if(!NK){NK=new Map(Object.entries(NAME).map(([i,x])=>[k(x),i]));if(typeof BZD!=='undefined')Object.values(BZD.m).forEach(m=>(m[2]||[]).forEach(z=>{const i=z[2]&&z[2][0]==='='?z[2].slice(1):z[1];if(i&&z[3]&&BM.has(i))NK.set(k(z[3]),i)}))}return NK.get(k(n))};
