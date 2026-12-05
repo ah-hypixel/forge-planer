@@ -3454,7 +3454,7 @@ function slZieh(L0,reihe,klick){const z={t:null};
 function slPasse(l,zwei){if(!l||!l.clientHeight)return;l.classList.remove('eng');l.style.setProperty('--d',1);
  const fit=min=>{let d=1;for(let i=0;i<6&&l.scrollHeight>l.clientHeight+1&&d>min;i++){d=Math.max(min,d*l.clientHeight/l.scrollHeight);l.style.setProperty('--d',d.toFixed(3))}return l.scrollHeight<=l.clientHeight+1};
  if(fit(.8)||zwei)return;l.classList.add('eng');l.style.setProperty('--d',1);fit(.7)}
-(()=>{if(!MODOK)return;const PO=[47263,47264,47265],BZO={d:null,p:null,f:null,s:null,st:0,an:false,tm:0,ts:0};
+(()=>{const PO=[47263,47264,47265],BZO={d:null,p:null,f:null,s:null,st:0,an:false,tm:0,ts:0};
  const k=s=>String(s||'').replace(/§./g,'').replace(/’/g,"'").replace(/[^\p{L}\p{N}'\-. ]/gu,'').replace(/\s+/g,' ').trim().toLowerCase();
  let NK=null;const idVon=n=>{if(!NK){NK=new Map(Object.entries(NAME).map(([i,x])=>[k(x),i]));if(typeof BZD!=='undefined')Object.values(BZD.m).forEach(m=>(m[2]||[]).forEach(z=>{const i=z[2]&&z[2][0]==='='?z[2].slice(1):z[1];if(i&&z[3]&&BM.has(i))NK.set(k(z[3]),i)}))}return NK.get(k(n))};
  const vor=t=>{const m=(Date.now()-t)/6e4;return m<1?AL('gerade eben','just now'):m<60?AL('vor '+Math.floor(m)+' Min',Math.floor(m)+' min ago'):m<1440?AL('vor '+Math.floor(m/60)+' Std',Math.floor(m/60)+' h ago'):AL('vor '+Math.floor(m/1440)+' T',Math.floor(m/1440)+' d ago')};
