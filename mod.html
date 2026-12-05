@@ -70,7 +70,7 @@ async function auf(pw){
  const n=new DataView(p.buffer,p.byteOffset+4,4).getUint32(0);
  $('inhalt').innerHTML=new TextDecoder().decode(p.slice(8,8+n));
  $('dl').href=URL.createObjectURL(new Blob([p.slice(8+n)],{type:'application/java-archive'}));
- $('tor').hidden=true;$('inhalt').hidden=false;sessionStorage.setItem('fpmod',pw)}
+ $('tor').hidden=true;$('inhalt').hidden=false;sessionStorage.setItem('fpmod',pw);try{localStorage.setItem('fp3mod','1')}catch(x){}}
 async function los(pw,still){const m=$('pm');$('pb').disabled=true;if(!still){m.hidden=false;m.textContent=T.l}
  try{await auf(pw)}catch(x){m.hidden=still;m.textContent=x.name==='OperationError'?T.f:T.e;if(x.name==='OperationError')sessionStorage.removeItem('fpmod')}
  $('pb').disabled=false}
