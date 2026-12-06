@@ -52,6 +52,34 @@ if STD not in H['h']:
     except Exception as e:
         print('Preise nicht geholt:', e)
 
+VI = S.setdefault('vi', [])
+VH = S.setdefault('vheute', {'d': HEUTE, 'std': [], 's': []})
+if VH['d'] != HEUTE:
+    if VH['std']:
+        S.setdefault('vtage', {})[VH['d']] = [len(VH['std']), VH['s']]
+    S['vheute'] = VH = {'d': HEUTE, 'std': [], 's': []}
+S['vtage'] = {d: v for d, v in S.get('vtage', {}).items() if d >= grenze}
+try:
+    with open(AHD, encoding='utf-8') as f:
+        AH = json.load(f)
+except Exception as e:
+    AH = None
+    print('ah.json nicht gelesen:', e)
+if AH and AH.get('h', 0) >= 1 and STD not in VH['std']:
+    V = {k: n for k, n in AH['v'].items() if n}
+    for k, x in AH['pt'].items():
+        for b in (0, 1):
+            if x[2 + b]:
+                V['P:%s|%d' % (k, b)] = x[2 + b]
+    da = set(VI)
+    VI.extend(k for k in V if k not in da)
+    pos = {k: i for i, k in enumerate(VI)}
+    s = VH['s'] + [0] * (len(VI) - len(VH['s']))
+    for k, n in V.items():
+        s[pos[k]] += n
+    VH['s'] = [round(x, 1) for x in s]
+    VH['std'].append(STD)
+
 with gzip.open(STAND + '.neu', 'wt', encoding='utf-8') as f:
     json.dump(S, f, separators=(',', ':'))
 os.replace(STAND + '.neu', STAND)
@@ -67,3 +95,31 @@ tage = round(min(7, (JETZT - S['t0']) / 86400), 2)
 with open(AUS, 'w', encoding='utf-8') as f:
     json.dump({'t': int(JETZT * 1000), 'd': tage, 's': aus}, f, separators=(',', ':'))
 print('Schnitt über', tage, 'Tage:', len(aus), 'Items,', os.path.getsize(AUS), 'Bytes; Stand', os.path.getsize(STAND), 'Bytes, Tage', len(S['tage']))
+
+VT = list(S['vtage'].values()) + ([[len(VH['std']), VH['s']]] if VH['std'] else [])
+nv = sum(x[0] for x in VT)
+if AH and nv:
+    sv = [0.0] * len(VI)
+    for _, s in VT:
+        for i, x in enumerate(s):
+            sv[i] += x
+    pt = AH['pt']
+    for x in pt.values():
+        x[2] = x[3] = 0
+    v = {}
+    for i, k in enumerate(VI):
+        m = round(sv[i] / nv, 1)
+        if not m:
+            continue
+        if k.startswith('P:'):
+            t, b = k[2:].rsplit('|', 1)
+            if t in pt:
+                pt[t][2 + int(b)] = m
+        else:
+            v[k] = m
+    AH['v'] = v
+    AH['h'] = round(min(168, AH.get('h', 0) + nv - 1), 1)
+    with open(AHD + '.neu', 'w', encoding='utf-8') as f:
+        json.dump(AH, f, separators=(',', ':'))
+    os.replace(AHD + '.neu', AHD)
+    print('Verkäufe/Tag als Schnitt über', nv, 'Stunden,', len(v), 'Items, h =', AH['h'])
