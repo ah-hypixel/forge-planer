@@ -5,7 +5,7 @@ Auktionshaus und Pets den niedrigsten Sofortkauf aus ah.json. Ein abgeschlossene
 einzelnes Mondpreis-Angebot verzieht ihn so nicht). Der Schnitt ist das Mittel aus den letzten 7 Tagen und heute,
 gewichtet nach der Zahl der Stunden.
 
-schnitt.json: d Tage, über die der Schnitt wirklich geht (höchstens 7), s Schnitt je Item-ID; Pets "TYP|SELTENHEIT|0"
+schnitt.json: d Tage, über die der Schnitt wirklich geht (höchstens 7), s Schnitt je Item-ID, s24 Bazaar über 24 Std; Pets "TYP|SELTENHEIT|0"
 (Level 1-10) und "|1" (Höchstlevel).
 
 Dazu werden die Verkäufe/Tag aus ah.json einmal pro Stunde mitgeschrieben und in ah.json durch ihren Schnitt über
@@ -42,6 +42,7 @@ H = S['heute']
 if H['d'] != HEUTE:
     if H['h']:
         S['tage'][H['d']] = [[len(v), sig(st.median(v))] if v else 0 for v in spalten(H['h'])]
+    S['gestern'] = H if (U.date() - dt.timedelta(days=1)).isoformat() == H['d'] else {'d': '', 'h': {}}   # Stundenwerte für den 24-Std-Schnitt
     S['heute'] = H = {'d': HEUTE, 'h': {}}
 grenze = (U.date() - dt.timedelta(days=7)).isoformat()
 S['tage'] = {d: v for d, v in S['tage'].items() if d >= grenze}
@@ -111,9 +112,21 @@ for k, i in enumerate(I):
     if n >= MIN:
         aus[i] = sig(sum(a * b for a, b in v) / n)
 tage = round(min(7, (JETZT - S['t0']) / 86400), 2)
+
+# 3b. 24-Std-Schnitt nur für Bazaar-Items (cquwbie 08.12.2026, Quick Orders in der Mod): Median der Stundenwerte der letzten 24 Std
+#     (heute alle, von gestern die Stunden nach der jetzigen); s24 je ID und ID|b, ab MIN Stundenwerten.
+G = S.get('gestern', {'h': {}})
+h24 = list(H['h'].values()) + [x for k, x in G['h'].items() if int(k) > U.hour]
+bzk = {k[:-2] for k in I if k.endswith('|b')}
+aus24 = {}
+for k, i in enumerate(I):
+    if i in bzk or i.endswith('|b'):
+        v = [x[k] for x in h24 if k < len(x) and x[k]]
+        if len(v) >= MIN:
+            aus24[i] = sig(st.median(v))
 with open(AUS, 'w', encoding='utf-8') as f:
-    json.dump({'t': int(JETZT * 1000), 'd': tage, 's': aus}, f, separators=(',', ':'))
-print('Schnitt über', tage, 'Tage:', len(aus), 'Items,', os.path.getsize(AUS), 'Bytes; Stand', os.path.getsize(STAND), 'Bytes, Tage', len(S['tage']))
+    json.dump({'t': int(JETZT * 1000), 'd': tage, 's': aus, 's24': aus24}, f, separators=(',', ':'))
+print('Schnitt über', tage, 'Tage:', len(aus), 'Items, 24 Std:', len(aus24), 'Items,', os.path.getsize(AUS), 'Bytes; Stand', os.path.getsize(STAND), 'Bytes, Tage', len(S['tage']))
 
 # 4. Verkäufe/Tag in ah.json durch den Schnitt über alle mitgeschriebenen Stunden ersetzen (Seite und Mod lesen sie dort).
 #    h = Stunden, die der Schnitt abdeckt: 24 Std vom ersten Abbild plus jede weitere Stunde, höchstens 7 Tage.
