@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Moench Flipper</title>
+<title>Lincur Addons</title>
 <script>(()=>{let e={};try{e=JSON.parse(localStorage.getItem("fp3ein"))||{}}catch(x){}const d=document.documentElement;d.lang=e.l==="de"?"de":"en";d.dataset.akz=e.a||"blau";d.dataset.hg=e.h||"schwarz"})()</script>
 <style>
 :root{--glas:linear-gradient(160deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.035) 100%);--line:rgba(255,255,255,.14);--field:rgba(255,255,255,.08);--fg:#f5f5f7;--mut:#a1a1a6;--pink:#ff4fa3;--orange:#ffa24a;
@@ -44,7 +44,7 @@ code{white-space:nowrap;font:600 14px/1.3 ui-monospace,"Cascadia Code",Consolas,
 <main>
 <header>
 <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
-<div><h1>Moench Flipper</h1><p>v0.2.0 · Minecraft 26.1 – 26.2 · Fabric</p></div>
+<div><h1>Lincur Addons</h1><p>v0.2.0 · Minecraft 26.1 – 26.2 · Fabric</p></div>
 </header>
 <section>
 <div class="row">
@@ -117,13 +117,13 @@ code{white-space:nowrap;font:600 14px/1.3 ui-monospace,"Cascadia Code",Consolas,
 <section>
 <h2 lang="en">Commands</h2><h2 lang="de">Befehle</h2>
 <table>
-<tr><td><code>/mf</code></td><td><span lang="en">Moench Flipper window (also <code>/moench</code>)</span><span lang="de">Fenster von Moench Flipper (auch <code>/moench</code>)</span></td></tr>
+<tr><td><code>/mf</code></td><td><span lang="en">Lincur Addons window (also <code>/moench</code>)</span><span lang="de">Fenster von Lincur Addons (auch <code>/moench</code>)</span></td></tr>
 <tr><td><code>/mf flip</code></td><td><span lang="en">AH flipper on / off</span><span lang="de">AH-Flipper an / aus</span></td></tr>
 </table>
 </section>
 
 <section id="tor">
-<h2>Moench Forge</h2>
+<h2>Lincur Forge</h2>
 <p lang="en">Forge autopilot and buy orders, a separate mod. Needs the password.</p>
 <p lang="de">Forge-Autopilot und Buy Orders, eine eigene Mod. Braucht das Passwort.</p>
 <form id="pf" class="row">
@@ -135,7 +135,7 @@ code{white-space:nowrap;font:600 14px/1.3 ui-monospace,"Cascadia Code",Consolas,
 
 </main>
 <script>
-// Passwort für Moench Forge (cquwbie 08.12.2026): hier prüfen (entschlüsselt mforge.bin), dann weiter zu mforge.html; die Seite liest es aus sessionStorage
+// Passwort für Lincur Forge (cquwbie 08.12.2026): hier prüfen (entschlüsselt mforge.bin), dann weiter zu mforge.html; die Seite liest es aus sessionStorage
 (()=>{const $=i=>document.getElementById(i),de=document.documentElement.lang==='de',T=de?{f:'Falsches Passwort',l:'Prüft …',e:'Laden ging nicht'}:{f:'Wrong password',l:'Checking …',e:'Could not load'};
 async function pruefe(pw){
  const r=await fetch('mforge.bin?e5034c80fb',{cache:'no-store'});if(!r.ok)throw new Error('laden');const bin=new Uint8Array(await r.arrayBuffer());
