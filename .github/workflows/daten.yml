@@ -68,7 +68,7 @@ jobs:
 
       - name: Seite zusammenstellen
         run: |
-          mkdir -p seite/daten && cp index.html mod.html mod.bin icons.webp seite/ && cp ah.json seite/daten/
+          mkdir -p seite/daten && cp index.html mod.html mforge.html mforge.bin moench-flipper-*.jar icons.webp seite/ && cp ah.json seite/daten/
           for f in mayor.json schnitt.json zweit.json; do if [ -f $f ]; then cp $f seite/daten/; fi; done
 
       - uses: actions/configure-pages@v6
