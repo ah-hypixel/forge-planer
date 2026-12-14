@@ -44,15 +44,16 @@ code{white-space:nowrap;font:600 14px/1.3 ui-monospace,"Cascadia Code",Consolas,
 <main>
 <header>
 <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
-<div><h1>Lincur Addons</h1><p>v0.4.20 · Minecraft 26.1 – 26.3 · Fabric</p></div>
+<div><h1>Lincur Addons</h1><p>v0.4.26 · Minecraft 26.1 – 26.4 · Fabric</p></div>
 </header>
 <section>
 <div class="row">
-<a class="btn p" href="Lincur-Addons-0.4.20.jar" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download v0.4.20 (MC 26.1–26.2)</span><span lang="de">Herunterladen v0.4.20 (MC 26.1–26.2)</span></a>
-<a class="btn p" href="Lincur-Addons-0.4.20-mc26.3.jar" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download v0.4.20 (MC 26.3)</span><span lang="de">Herunterladen v0.4.20 (MC 26.3)</span></a>
+<a class="btn p" href="Lincur-Addons-0.4.26.jar" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download v0.4.26 (MC 26.1–26.2)</span><span lang="de">Herunterladen v0.4.26 (MC 26.1–26.2)</span></a>
+<a class="btn p" href="Lincur-Addons-0.4.26-mc26.3.jar" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download v0.4.26 (MC 26.3)</span><span lang="de">Herunterladen v0.4.26 (MC 26.3)</span></a>
+<a class="btn p" href="Lincur-Addons-0.4.26-mc26.4.jar" download><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span lang="en">Download v0.4.26 (MC 26.4)</span><span lang="de">Herunterladen v0.4.26 (MC 26.4)</span></a>
 <a class="btn" href="./"><span lang="en">Back to the planner</span><span lang="de">Zurück zum Planer</span></a>
 </div>
-<p class="leise"><span lang="en">Needs Fabric Loader and Fabric API. Type <code>/la</code> in game.</span><span lang="de">Braucht Fabric Loader und Fabric API. Im Spiel <code>/la</code> eingeben.</span></p>
+<p class="leise"><span lang="en">Needs Fabric Loader (0.20.0 or newer for Minecraft 26.4) and Fabric API. Type <code>/la</code> in game.</span><span lang="de">Braucht Fabric Loader (für Minecraft 26.4 ab 0.20.0) und Fabric API. Im Spiel <code>/la</code> eingeben.</span></p>
 </section>
 
 <div class="zwei">
@@ -62,13 +63,13 @@ code{white-space:nowrap;font:600 14px/1.3 ui-monospace,"Cascadia Code",Consolas,
 <li>Counts only what you mine: sack messages, new items in your inventory and pristine drops. No claims, crafting or AFK.</li>
 <li>Values it with a price source of your choice: Bazaar Insta Sell, Bazaar Sell Offer or NPC price.</li>
 <li>Session and total with coins per hour and uptime; the last sessions are listed and can be deleted one by one or all at once.</li>
-<li>Overlay without background by default; background and every text color can be changed (color wheel, hex, alpha, rarity colors for items) and reset.</li>
+<li>Overlays as dark cards by default; each overlay can be switched between Card and Classic, with its own opacity, colors, outline, corners and background image.</li>
 </ul>
 <ul lang="de">
 <li>Zählt nur, was du abbaust: Sack-Meldungen, neue Items im Inventar und Pristine-Drops. Keine Claims, kein Craften, kein AFK.</li>
 <li>Bewertet nach Preisquelle deiner Wahl: Bazaar Insta Sell, Bazaar Sell Offer oder NPC-Preis.</li>
 <li>Session und Gesamt mit Coins pro Stunde und Uptime; die letzten Sessions stehen in einer Liste und lassen sich einzeln oder alle löschen.</li>
-<li>Overlay standardmäßig ohne Hintergrund; Hintergrund und jede Textfarbe einstellbar (Farbrad, Hex, Alpha, Seltenheitsfarben für Items) und zurücksetzbar.</li>
+<li>Overlays standardmäßig als dunkle Karten; jedes Overlay einzeln umschaltbar zwischen Card und Classic, mit eigener Deckkraft, Farben, Rahmen, Ecken und Hintergrundbild.</li>
 </ul>
 </section>
 <section>
@@ -98,12 +99,12 @@ code{white-space:nowrap;font:600 14px/1.3 ui-monospace,"Cascadia Code",Consolas,
 <section>
 <h2 lang="en">Install</h2><h2 lang="de">Installieren</h2>
 <ol lang="en">
-<li>Install <a href="https://fabricmc.net/use/installer/" rel="noopener">Fabric Loader</a> for Minecraft 26.1, 26.2 or 26.3 (download the matching file).</li>
+<li>Install <a href="https://fabricmc.net/use/installer/" rel="noopener">Fabric Loader</a> for Minecraft 26.1, 26.2, 26.3 or 26.4 (download the matching file).</li>
 <li>Put <a href="https://modrinth.com/mod/fabric-api" rel="noopener">Fabric API</a> and this mod into your <code>mods</code> folder.</li>
 <li>Start the game, join Hypixel, type <code>/la</code>.</li>
 </ol>
 <ol lang="de">
-<li><a href="https://fabricmc.net/use/installer/" rel="noopener">Fabric Loader</a> für Minecraft 26.1, 26.2 oder 26.3 installieren (passende Datei laden).</li>
+<li><a href="https://fabricmc.net/use/installer/" rel="noopener">Fabric Loader</a> für Minecraft 26.1, 26.2, 26.3 oder 26.4 installieren (passende Datei laden).</li>
 <li><a href="https://modrinth.com/mod/fabric-api" rel="noopener">Fabric API</a> und diese Mod in den Ordner <code>mods</code> legen.</li>
 <li>Spiel starten, auf Hypixel gehen, <code>/la</code> eingeben.</li>
 </ol>
